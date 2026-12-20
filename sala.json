@@ -1,0 +1,11 @@
+{
+    "name": "sala-boost",
+    "version": "1.0.0",
+    "description": "Sala Boost — Guidelines+Skills+MCP para salaab/framework sem Laravel puro",
+    "guidelines": ["core", "php-strict", "illuminate", "bladeone", "phinx", "frontend", "pest"],
+    "skills": ["crud-tchiowa", "frontend-tchiowa", "phinx-migration"],
+    "mcp": {
+        "command": "node",
+        "args": ["node_modules/@salasolucoes/mcp/dist/index.js"]
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "sala/framework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@salasolucoes/mcp": "^1.0.0",
+    "autoprefixer": "^10.7.1",
+    "tailwindcss": "^3.4.0",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "alpinejs": "^3.17.6"
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "mcpServers": {
+        "sala-boost": {
+            "command": "node",
+            "args": ["node_modules/@salasolucoes/mcp/dist/index.js"]
+        },
+        "context7": {
+            "type": "remote",
+            "url": "https://mcp.context7.com/mcp"
+        },
+        "chrome-devtools": {
+            "command": "npx",
+            "args": ["-y", "chrome-devtools-mcp@latest"]
+        }
+    }
+}
