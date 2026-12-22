@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\BagagemController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ManifestoBordoController;
 use App\Http\Controllers\Admin\NavioController;
 use App\Http\Controllers\Admin\PassageiroController;
 use App\Http\Controllers\Admin\PassagemController;
@@ -97,6 +98,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('viagens/{id}/edit', [ViagemController::class, 'edit'])->name('viagens.edit');
     Route::post('viagens/{id}', [ViagemController::class, 'update'])->name('viagens.update');
     Route::post('viagens/{id}/delete', [ViagemController::class, 'destroy'])->name('viagens.destroy');
+    Route::get('viagens/{id}/manifesto', [ManifestoBordoController::class, 'show'])->name('viagens.manifesto');
+    Route::get('viagens/{id}/manifesto/dados', [ManifestoBordoController::class, 'dados'])->name('viagens.manifesto.dados');
+    Route::get('viagens/{id}/manifesto/pdf', [ManifestoBordoController::class, 'pdf'])->name('viagens.manifesto.pdf');
 
     // Viagem Status Transitions
     Route::post('viagens/{id}/abrir-checkin', [ViagemController::class, 'abrirCheckin'])->name('viagens.abrir-checkin');

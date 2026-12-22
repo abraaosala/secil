@@ -4,7 +4,7 @@
 Sistema core operacional da Secil Marítima (single-tenant, Angola) para **Passageiros (CORE)**, **Navios**, **Viagens/Partidas**, **Tripulação Mínima (INAMAR)** e **Check-in/out** em terminal.
 Stack: **PHP 8.4** + Illuminate components (container/database/validation/routing/etc.) + **BladeOne** + **Phinx** + **Vite/Tailwind/Alpine** + Pest/Pint. MySQL only, timezone `Africa/Luanda`, locale `pt_AO`.
 
-## Status (atualizado em 2026-04-20)
+## Status (atualizado em 2026-12-22)
 
 ### Concluído (evidência no código/testes)
 - **Fase 0 — Fundação (maioria):** dependências Composer configuradas (`spatie/laravel-permission`, `dompdf/dompdf`, `intervention/image`, Pest/Pint), `config/app.php` com timezone/locale/Permission provider, Domain Shared (VOs: `ValorAOA`, `TipoDocumentoAngola`, `CodigoReserva`, `ImoNumber`; Enums: `StatusPassagem`, `StatusPartida`, `FuncaoTripulante`, `TipoDocumentoNavio`; `BaseEntity`, `DomainException`, traits), bootstrap com DI/container/validation (`Request::validate()` + `DatabasePresenceVerifier`) e bindings.
@@ -13,14 +13,12 @@ Stack: **PHP 8.4** + Illuminate components (container/database/validation/routin
 - **Fase 3 — Navios (implementado):** migration, entity/repository/service/model, controller admin + views (`admin/navios/*`), testes feature.
 - **Fase 4 — Viagens (implementado):** migration, entity/repository/service/model, controller admin + views (`admin/viagens/*`), transições de estado/capacidade, testes feature.
 - **Fase 5 — Tripulação Mínima / INAMAR (implementado):** migrations (requisitos + tripulação embarcada), entity/repository/service/models, controller admin + views (`admin/tripulacao/*`), validação INAMAR, testes feature.
-- **Fase 6 — Check-in/out (parcial):** `TerminalController` com endpoints JSON (`/terminal/checkin/buscar`, `/terminal/checkin/{id}`, `/terminal/checkout/{id}`) e UI `resources/views/terminal/checkin.blade.php` (Alpine). **Falta:** auditoria/estados completos de check-in/out persistidos ponta-a-ponta, relatório de bordo PDF INAMAR, lista tempo real, alertas/jobs, sync offline, testes browser dedicados.
+- **Fase 6 - Check-in/out (parcial):** `TerminalController` com endpoints JSON (`/terminal/checkin/buscar`, `/terminal/checkin/{id}`, `/terminal/checkout/{id}`) e UI `resources/views/terminal/checkin.blade.php` (Alpine). **Manifesto de Bordo (branch `feat/checkin-bordo-manifesto`):** `/admin/viagens/{id}/manifesto` (HTML com auto-refresh Alpine 30s + filtro de estado), `/admin/viagens/{id}/manifesto/dados` (JSON) e `/admin/viagens/{id}/manifesto/pdf` (PDF INAMAR via DomPDF), com testes `ManifestoBordoFeatureTest`. **Falta:** auditoria/estados completos de check-in/out persistidos ponta-a-ponta, assinatura SHA256/tabela `relatorios_bordo`, estados de envio INAMAR, alertas/jobs, sync offline, testes browser dedicados.
 - **Ferramentas MCP:** `.mcp.json` inclui `sala-boost`, `context7` e `chrome-devtools` (`npx -y chrome-devtools-mcp@latest`).
 
-### Validação registrada (handoff anterior)
-- `php vendor/bin/pint` limpo.
-- `php vendor/bin/pest --compact` → **133 passed (304 assertions)**.
-- `npm run build` ok.
-- Smoke HTTP local: páginas admin/terminal chave e JSON terminal responderam 200.
+### Validação registrada
+- Handoff anterior: `php vendor/bin/pint` limpo; `php vendor/bin/pest --compact` → **133 passed (304 assertions)**; `npm run build` ok; smoke HTTP local 200 em páginas-chave/API terminal.
+- Branch `feat/checkin-bordo-manifesto`: `php vendor/bin/pint --test` limpo; `php vendor/bin/pest --compact` → **136 passed (320 assertions)**; `composer validate --strict` ok.
 
 ### Observações / dívida conhecida
 - `pest.php` na raiz não existe (Pest usa `tests/Pest.php` + `phpunit.xml`); Task 0.5 do plano original está parcialmente desalinhada com o estado real.

@@ -3,11 +3,13 @@
 > Tasks tracked in this markdown checklist. Each task has acceptance criteria, verification steps, and file references.
 > Plan document: `tasks/plan.md`
 
-## Current Status (atualizado em 2026-04-20)
+## Current Status (atualizado em 2026-12-22)
 
 - [x] MCP: `chrome-devtools` adicionado em `.mcp.json` (npx `chrome-devtools-mcp@latest`).
 - [x] Fundação/core implementado: Shared Domain, migration de permissions/roles, Portos/Navios/Viagens/Tripulação Mínima/Passageiros (domínio + persistência + admin CRUD + views) e endpoints/UI base de terminal check-in.
+- [x] Branch `feat/checkin-bordo-manifesto`: Manifesto de Bordo por viagem — página HTML com polling Alpine (30s), endpoint JSON (`/admin/viagens/{id}/manifesto/dados`) e PDF INAMAR via DomPDF (`/admin/viagens/{id}/manifesto/pdf`), ligado a partir de `/admin/viagens/{id}`. Cobertura: `tests/Feature/ManifestoBordoFeatureTest.php`.
 - [x] Validação registrada (handoff): `php vendor/bin/pint` limpo; `php vendor/bin/pest --compact` = 133 passed (304 assertions); `npm run build` ok; smoke HTTP local 200 em páginas-chave/API terminal.
+- [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 136 passed (320 assertions); `composer validate --strict` ok.
 - [ ] Pendências principais: seeders/factories formais (`database/seeders` ausente), fechar Fase 6 (check-in/out auditável + PDF INAMAR + lista tempo real + alertas/offline), hardening (CSRF/authz), dashboard/relatórios, integrações reais, polish/QA browser.
 - [x] Higiene: removidos resíduos de smoke test do DB local (`navios.id=452` Smoke Test Navio + `tripulacao_minima.id=824`; sem viagens/tripulação embarcada ligadas).
 
@@ -907,6 +909,8 @@
 ### Task 6.4: Relatório de Bordo PDF (INAMAR)
 **Description:** Geração PDF oficial INAMAR via DomPDF + template Blade + assinatura hash.
 
+**Progresso parcial (2026-12-22):** PDF operacional de manifesto implementado em `ManifestoBordoController::pdf()` + `resources/views/admin/viagens/manifesto-pdf.blade.php` (cabeçalho Secil, dados viagem/navio/portos, passageiros, bagagens/pesos, tripulação, totais e assinaturas). Pendente: tabela `relatorios_bordo`, assinatura SHA256 persistida, estados de envio INAMAR e controller dedicado.
+
 **Acceptance criteria:**
 - [ ] Template Blade: `resources/views/checkin/relatorio-bordo.blade.php` — layout oficial INAMAR (cabeçalho Secil, dados partida, manifesto passageiros, tripulação, bagagem, carga, rodapé assinatura)
 - [ ] Service: `RelatorioBordoPdfService` — DomPDF + template → PDF stream/download
@@ -933,6 +937,8 @@
 
 ### Task 6.5: Lista de Bordo Tempo Real
 **Description:** Interface tempo real quem está a bordo AGORA.
+
+**Progresso parcial (2026-12-22):** Lista de bordo por viagem implementada em `/admin/viagens/{id}/manifesto` (`ManifestoBordoController::show()/dados()`, `resources/views/admin/viagens/manifesto.blade.php`) com contadores, filtro de estado, tabela de passageiros e tripulação, e auto-refresh Alpine via polling 30s. Pendente: filtros adicionais (navio/classe/porto), export CSV, rota `/checkin/lista-bordo`.
 
 **Acceptance criteria:**
 - [ ] Controller: `ListaBordoController` (API + View)

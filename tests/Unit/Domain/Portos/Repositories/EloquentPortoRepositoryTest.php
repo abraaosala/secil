@@ -130,10 +130,22 @@ test('retorna false ao atualizar ID inexistente', function () {
 });
 
 test('deleta porto existente', function () {
-    $result = $this->repository->delete(2);
+    $criado = $this->repository->create([
+        'codigo_un_locode' => 'AODEL',
+        'nome' => 'Porto para Eliminacao',
+        'cidade' => 'Luanda',
+        'provincia' => 'Luanda',
+        'latitude' => -8.8383,
+        'longitude' => 13.2344,
+        'terminal_passageiros' => true,
+        'terminal_carga' => false,
+        'ativo' => true,
+    ]);
+
+    $result = $this->repository->delete($criado->id);
 
     expect($result)->toBeTrue();
-    expect($this->repository->findById(2))->toBeNull();
+    expect($this->repository->findById($criado->id))->toBeNull();
 });
 
 test('retorna false ao deletar ID inexistente', function () {
