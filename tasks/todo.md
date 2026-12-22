@@ -9,7 +9,8 @@
 - [x] Fundação/core implementado: Shared Domain, migration de permissions/roles, Portos/Navios/Viagens/Tripulação Mínima/Passageiros (domínio + persistência + admin CRUD + views) e endpoints/UI base de terminal check-in.
 - [x] Branch `feat/checkin-bordo-manifesto`: Manifesto de Bordo por viagem — página HTML com polling Alpine (30s), endpoint JSON (`/admin/viagens/{id}/manifesto/dados`) e PDF INAMAR via DomPDF (`/admin/viagens/{id}/manifesto/pdf`), ligado a partir de `/admin/viagens/{id}`. Cobertura: `tests/Feature/ManifestoBordoFeatureTest.php`.
 - [x] Validação registrada (handoff): `php vendor/bin/pint` limpo; `php vendor/bin/pest --compact` = 133 passed (304 assertions); `npm run build` ok; smoke HTTP local 200 em páginas-chave/API terminal.
-- [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 136 passed (320 assertions); `composer validate --strict` ok.
+- [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 136 passed (320 assertions); `composer validate --strict` ok; `npm run build` ok.
+- [x] Correção UI (commit `d851c71`): Alpine.js empacotado via Vite (`resources/js/app.js`), `x-cloak` e menu lateral off-canvas CSS (`resources/views/layouts/app.blade.php`, `resources/css/app.css`) — dropdown/menu superior esquerdo fecha em desktop e mobile (hambúrguer, overlay, Escape, link de nav e resize). Validado em Chrome headless (CDP): zero erros de console, estados desktop/mobile corretos.
 - [ ] Pendências principais: seeders/factories formais (`database/seeders` ausente), fechar Fase 6 (check-in/out auditável + PDF INAMAR + lista tempo real + alertas/offline), hardening (CSRF/authz), dashboard/relatórios, integrações reais, polish/QA browser.
 - [x] Higiene: removidos resíduos de smoke test do DB local (`navios.id=452` Smoke Test Navio + `tripulacao_minima.id=824`; sem viagens/tripulação embarcada ligadas).
 
