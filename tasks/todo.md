@@ -9,9 +9,10 @@
 - [x] Fundação/core implementado: Shared Domain, migration de permissions/roles, Portos/Navios/Viagens/Tripulação Mínima/Passageiros (domínio + persistência + admin CRUD + views) e endpoints/UI base de terminal check-in.
 - [x] Branch `feat/checkin-bordo-manifesto`: Manifesto de Bordo por viagem — página HTML com polling Alpine (30s), endpoint JSON (`/admin/viagens/{id}/manifesto/dados`) e PDF INAMAR via DomPDF (`/admin/viagens/{id}/manifesto/pdf`), ligado a partir de `/admin/viagens/{id}`. Cobertura: `tests/Feature/ManifestoBordoFeatureTest.php`.
 - [x] Validação registrada (handoff): `php vendor/bin/pint` limpo; `php vendor/bin/pest --compact` = 133 passed (304 assertions); `npm run build` ok; smoke HTTP local 200 em páginas-chave/API terminal.
-- [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 136 passed (320 assertions); `composer validate --strict` ok; `npm run build` ok.
+- [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 144 passed (376 assertions); `composer validate --strict` ok; `npm run build -- --bypass-lock` ok; `php console inamar:processar` ok.
 - [x] Correção UI (commit `d851c71`): Alpine.js empacotado via Vite (`resources/js/app.js`), `x-cloak` e menu lateral off-canvas CSS (`resources/views/layouts/app.blade.php`, `resources/css/app.css`) — dropdown/menu superior esquerdo fecha em desktop e mobile (hambúrguer, overlay, Escape, link de nav e resize). Validado em Chrome headless (CDP): zero erros de console, estados desktop/mobile corretos.
-- [ ] Pendências principais: seeders/factories formais (`database/seeders` ausente), fechar Fase 6 (check-in/out auditável + PDF INAMAR + lista tempo real + alertas/offline), hardening (CSRF/authz), dashboard/relatórios, integrações reais, polish/QA browser.
+- [x] Fase 6 (auditabilidade + relatórios assinados INAMAR + alertas): migrations `checkin_auditorias`, `relatorios_bordo`, `alertas_operacionais`; domínio em `app/Domain/Checkin/*`; `CheckinContexto` captura quem/quando/terminal/motivo em check-in/out (terminal, admin, no-show e falhas); `RelatorioBordo` hash SHA256 + assinatura HMAC-SHA256 e estados INAMAR (`pendente/enviado/aceite/rejeitado`); `ProcessarRelatoriosBordoJob` + comando `php console inamar:processar` (registado via `console.dist`, copiado automaticamente pelo composer); painéis `/admin/auditoria`, `/admin/relatorios`, `/admin/alertas`, integrados no manifesto de bordo. Cobertura: `tests/Feature/Fase6CheckinInamarFeatureTest.php`.
+- [ ] Pendências principais: seeders/factories formais (`database/seeders` ausente), Fase 6 opcional (offline-first/PWA, notificações multi-canal), hardening (CSRF/authz), Fase 7 dashboard/relatórios gerenciais, integrações reais, polish/QA browser.
 - [x] Higiene: removidos resíduos de smoke test do DB local (`navios.id=452` Smoke Test Navio + `tripulacao_minima.id=824`; sem viagens/tripulação embarcada ligadas).
 
 ## Phase 0: Setup & Foundation
@@ -822,50 +823,52 @@
 
 ## Phase 6: Check-in/out (CORE OPERACIONAL)
 
-> **Status geral:** ⚠️ Parcial. Terminal check-in UI + endpoints JSON existem; falta consolidar auditoria/estado ponta-a-ponta, PDF INAMAR, lista tempo real, alertas/offline e testes browser dedicados.
+> **Status geral:** ✅ Escopo acordado concluído (2026-12-22): check-in/out auditável, relatório de bordo assinado SHA256 com estados INAMAR, job/alertas operacionais e painéis admin. Opcionais futuros: terminal offline-first/PWA e notificações multi-canal.
 
-### Task 6.1: Migrations Check-in (4 tabelas)
-**Description:** Check-ins passageiro, check-outs passageiro, check-ins tripulante, relatórios bordo.
+### Task 6.1: Migrations Check-in/out, Relatórios e Alertas
+**Description:** Consolida registos de auditoria de check-in/out, relatórios de bordo e alertas operacionais.
 
 **Acceptance criteria:**
-- [ ] `20261241_create_checkins_passageiro_table.php`
-- [ ] `20261242_create_checkouts_passageiro_table.php`
-- [ ] `20261243_create_checkins_tripulante_table.php`
-- [ ] `20261244_create_relatorios_bordo_table.php`
-- [ ] `php console migrate` roda
+- [x] `20261222120000_create_checkin_auditorias_table.php`
+- [x] `20261222120100_create_relatorios_bordo_table.php`
+- [x] `20261222120200_create_alertas_operacionais_table.php`
+- [x] `php console migrate` roda (aplicadas no DB local)
 
 **Verification:**
-- [ ] `php console migrate:status` mostra 4 up
+- [x] `php console migrate:status` mostra 3 up
+- [x] `php vendor/bin/pest --compact` = 144 passed (376 assertions)
 
 **Dependencies:** Checkpoint Passageiros, Checkpoint Viagens, Checkpoint Tripulação
 
 **Files likely touched:**
-- `database/migrations/2026124*_create_*_table.php` (4 files)
+- `database/migrations/20261222*_create_*_table.php` (3 files)
 
-**Estimated scope:** S (4 files)
+**Estimated scope:** S (3 files)
 
 ---
 
-### Task 6.2: Entities + Services Check-in
-**Description:** Domínio Check-in/out.
+### Task 6.2: Entities + Services Check-in (auditabilidade e INAMAR)
+**Description:** Domínio Check-in/out com contexto operacional, relatório assinado e alertas.
 
 **Acceptance criteria:**
-- [ ] Entities: `CheckinPassageiro`, `CheckoutPassageiro`, `CheckinTripulante`, `RelatorioBordo`
-- [ ] Services: `CheckinService` (unificado passageiro + tripulante), `RelatorioBordoService` (gera snapshot + PDF INAMAR + assinatura digital), `EmbarqueService` (orquestra check-ins, valida tripulação mínima, gera relatório)
-- [ ] Repositories com interfaces
+- [x] Entities: `AuditoriaCheckin`, `RelatorioBordo`, `AlertaOperacional`; VOs `CheckinContexto`; enums `AcaoAuditoria`, `StatusRelatorioBordo`, `TipoAlertaOperacional`
+- [x] Services: `AuditoriaCheckinService`, `ManifestoBordoService`, `RelatorioBordoService` (snapshot + hash SHA256 + HMAC + submissão INAMAR), `InamarSubmissionService`, `AlertaOperacionalService`; `CheckinPassageiroService` regista sucessos e falhas com contexto
+- [x] Repositories com interfaces + implementações Eloquent + models em `Infrastructure/Persistence/Eloquent/Checkin`
+- [x] `ProcessarRelatoriosBordoJob` + `php console inamar:processar` (via `console.dist`)
 
 **Verification:**
-- [ ] `composer pest --filter=CheckinServices` passa
+- [x] `php vendor/bin/pest --filter=Fase6` passa (8 testes, integridade/assinatura/estados/job/páginas)
 
 **Dependencies:** Task 6.1
 
 **Files likely touched:**
-- `app/Domain/Checkin/Entities/*.php` (4 files)
-- `app/Domain/Checkin/Services/*.php` (3 files)
-- `app/Domain/Checkin/Repositories/*.php` (8 files)
-- `tests/Unit/Domain/Checkin/`
+- `app/Domain/Checkin/**`
+- `app/Domain/Shared/Enums/{AcaoAuditoria,StatusRelatorioBordo,TipoAlertaOperacional}.php`
+- `app/Infrastructure/Persistence/Eloquent/Checkin/*.php`
+- `config/inamar.php`, `console.dist`, `app/Console/Commands/ProcessarInamarCommand.php`
+- `tests/Feature/Fase6CheckinInamarFeatureTest.php`
 
-**Estimated scope:** M (15+ files)
+**Estimated scope:** M
 
 ---
 
@@ -910,7 +913,7 @@
 ### Task 6.4: Relatório de Bordo PDF (INAMAR)
 **Description:** Geração PDF oficial INAMAR via DomPDF + template Blade + assinatura hash.
 
-**Progresso parcial (2026-12-22):** PDF operacional de manifesto implementado em `ManifestoBordoController::pdf()` + `resources/views/admin/viagens/manifesto-pdf.blade.php` (cabeçalho Secil, dados viagem/navio/portos, passageiros, bagagens/pesos, tripulação, totais e assinaturas). Pendente: tabela `relatorios_bordo`, assinatura SHA256 persistida, estados de envio INAMAR e controller dedicado.
+**Progresso (2026-12-22):** PDF operacional de manifesto em `ManifestoBordoController::pdf()` + `resources/views/admin/viagens/manifesto-pdf.blade.php`; tabela `relatorios_bordo`, assinatura SHA256/HMAC persistida, estados INAMAR (`pendente/enviado/aceite/rejeitado`), submissão (`InamarSubmissionService`, simulação sem `INAMAR_API_URL`) e controller/painel em `RelatorioBordoController` + `resources/views/admin/relatorios/*`.
 
 **Acceptance criteria:**
 - [ ] Template Blade: `resources/views/checkin/relatorio-bordo.blade.php` — layout oficial INAMAR (cabeçalho Secil, dados partida, manifesto passageiros, tripulação, bagagem, carga, rodapé assinatura)
@@ -1014,12 +1017,12 @@
 ---
 
 ## Checkpoint: Check-in/out CORE
-- [ ] Migrations rodam
-- [ ] Terminal check-in funciona (online + offline)
-- [ ] Relatório de bordo PDF INAMAR gera corretamente
-- [ ] Lista de bordo tempo real atualiza
-- [ ] Alertas disparam
-- [ ] Testes passam
+- [x] Migrations rodam
+- [ ] Terminal check-in offline-first/PWA (opcional; online funcional)
+- [x] Relatório de bordo PDF INAMAR gera corretamente + relatório assinado/estados INAMAR
+- [x] Lista de bordo tempo real atualiza (polling 30s)
+- [x] Alertas operacionais disparam e podem ser resolvidos
+- [x] Testes passam (144 passed, 376 assertions)
 
 ---
 

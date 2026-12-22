@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domain\Checkin\ValueObjects\CheckinContexto;
 use App\Domain\Passageiros\Entities\Passagem;
 use App\Domain\Passageiros\Repositories\BagagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\DocumentoPaxRepositoryInterface;
@@ -57,6 +58,7 @@ final class TerminalController
                 passagemId: $id,
                 documentoId: $validated['documento_id'],
                 bagagensData: $validated['bagagens'] ?? [],
+                contexto: CheckinContexto::paraTerminal($request),
             );
 
             return new JsonResponse([
@@ -72,10 +74,10 @@ final class TerminalController
         }
     }
 
-    public function checkout(string $id): JsonResponse
+    public function checkout(Request $request, string $id): JsonResponse
     {
         try {
-            $passagem = $this->checkinService->executarCheckout($id);
+            $passagem = $this->checkinService->executarCheckout($id, CheckinContexto::paraTerminal($request));
 
             return new JsonResponse([
                 'success' => true,

@@ -29,6 +29,27 @@
             'validado_inamar' => (bool) $t->validado_inamar,
         ];
     }
+
+    $relatorioBadges = [
+        'pendente' => 'badge-warning',
+        'enviado' => 'badge-info',
+        'aceite' => 'badge-success',
+        'rejeitado' => 'badge-error',
+    ];
+    $relatorioInicial = null;
+    if ($ultimoRelatorio) {
+        $relatorioInicial = [
+            'id' => $ultimoRelatorio->id,
+            'codigo' => $ultimoRelatorio->codigo,
+            'status' => $ultimoRelatorio->status->value,
+            'status_label' => $ultimoRelatorio->status->label(),
+            'protocolo_inamar' => $ultimoRelatorio->protocoloInamar,
+            'hash_sha256' => $ultimoRelatorio->hashSha256,
+            'assinatura_sha256' => $ultimoRelatorio->assinaturaSha256,
+            'gerado_em' => $ultimoRelatorio->geradoEm?->format('d/m/Y H:i:s'),
+            'enviado_em' => $ultimoRelatorio->enviadoEm?->format('d/m/Y H:i:s'),
+        ];
+    }
 @endphp
 
 <div class="space-y-6" x-data="manifestoBordo({
@@ -37,6 +58,7 @@
         totais: @json($totais),
         passagens: @json($passagensRows),
         tripulantes: @json($tripulantesRows),
+        relatorio: @json($relatorioInicial),
         atualizado_em: '{{ now()->format('H:i:s') }}'
     }
 })" x-init="start()">
@@ -86,6 +108,50 @@
                 </svg>
                 PDF INAMAR
             </a>
+            <form method="POST" action="{{ url('/admin/viagens/' . $viagem->id . '/manifesto/enviar') }}">
+                <button type="submit" class="btn btn-secondary btn-sm">Gerar e Enviar INAMAR</button>
+            </form>
+            <a href="{{ url('/admin/relatorios') }}" class="btn btn-ghost btn-sm">Relatórios</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="text-lg font-semibold text-ocean-900">Relatório de Bordo / INAMAR</h2>
+                <p class="text-sm text-sand-500">Assinatura SHA256 do manifesto e estado do envio à autoridade marítima.</p>
+            </div>
+            <form method="POST" action="{{ url('/admin/viagens/' . $viagem->id . '/manifesto/relatorio') }}">
+                <button type="submit" class="btn btn-primary btn-sm">Gerar nova versão</button>
+            </form>
+        </div>
+        <div class="card-body" x-show="relatorio">
+            <template x-if="relatorio">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-sand-500">Código</p>
+                        <p class="mt-1 font-mono text-sm font-medium text-ocean-900" x-text="relatorio.codigo"></p>
+                        <a :href="'/admin/relatorios/' + relatorio.id" class="text-xs text-ocean-700 hover:underline">Ver detalhes</a>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-sand-500">Estado INAMAR</p>
+                        <p class="mt-1"><span class="badge" :class="statusRelatorioClass(relatorio.status)" x-text="relatorio.status_label"></span></p>
+                        <p class="mt-1 text-xs text-sand-500" x-text="'Protocolo: ' + (relatorio.protocolo_inamar || '-')"></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-sand-500">Hash SHA256</p>
+                        <p class="mt-1 font-mono text-[11px] text-ocean-900 break-all" x-text="relatorio.hash_sha256"></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-sand-500">Datas</p>
+                        <p class="mt-1 text-xs text-sand-600">Gerado: <span x-text="relatorio.gerado_em || '-'"></span></p>
+                        <p class="text-xs text-sand-600">Enviado: <span x-text="relatorio.enviado_em || '-'"></span></p>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="card-body" x-show="!relatorio">
+            <p class="text-sm text-sand-500">Ainda não foi gerado nenhum relatório assinado para esta viagem.</p>
         </div>
     </div>
 
@@ -195,6 +261,47 @@
             </div>
         </div>
     </div>
+
+    <div class="card">
+        <div class="card-header flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="text-lg font-semibold text-ocean-900">Auditoria de Check-in/out</h2>
+                <p class="text-sm text-sand-500">Últimas operações registadas nesta viagem (quem, quando, terminal e motivo).</p>
+            </div>
+            <a href="{{ url('/admin/auditoria?viagem_id=' . $viagem->id) }}" class="btn btn-ghost btn-sm">Ver auditoria completa</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Quando</th>
+                            <th>Ação</th>
+                            <th>Terminal / Origem</th>
+                            <th>Operador</th>
+                            <th>Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($auditorias as $aud)
+                            <tr>
+                                <td class="font-mono text-xs text-sand-600">{{ $aud->ocorridoEm?->format('d/m/Y H:i:s') ?? '-' }}</td>
+                                <td class="text-sm font-medium">{{ $aud->acao->label() }}</td>
+                                <td class="text-xs">{{ $aud->terminal ?? '-' }} <span class="text-sand-500">({{ $aud->origem }})</span></td>
+                                <td class="text-sm">{{ $aud->operador ?? '-' }}</td>
+                                <td class="text-xs text-sand-600">{{ $aud->motivo ?? '-' }}</td>
+                            </tr>
+                        @endforeach
+                        @if(count($auditorias) === 0)
+                            <tr>
+                                <td colspan="5" class="py-10 text-center text-sand-500">Sem ações de check-in/out registadas até ao momento.</td>
+                            </tr>
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -204,6 +311,7 @@ function manifestoBordo(config) {
         totais: config.initial.totais || {},
         passagens: config.initial.passagens || [],
         tripulantes: config.initial.tripulantes || [],
+        relatorio: config.initial.relatorio || null,
         atualizadoEm: config.initial.atualizado_em || '',
         filtroStatus: '',
         loading: false,
@@ -221,6 +329,7 @@ function manifestoBordo(config) {
                 this.totais = data.totais || this.totais;
                 this.passagens = data.passagens || [];
                 this.tripulantes = data.tripulantes || [];
+                this.relatorio = data.relatorio || null;
                 this.atualizadoEm = data.atualizado_em || this.atualizadoEm;
             } catch (e) {
                 console.error(e);
@@ -257,6 +366,15 @@ function manifestoBordo(config) {
         formatClasse(value) {
             if (!value) return '-';
             return value.charAt(0).toUpperCase() + value.slice(1);
+        },
+        statusRelatorioClass(status) {
+            const map = {
+                pendente: 'badge-warning',
+                enviado: 'badge-info',
+                aceite: 'badge-success',
+                rejeitado: 'badge-error'
+            };
+            return map[status] || 'badge-secondary';
         },
         formatPeso(value) {
             const n = Number(value || 0);

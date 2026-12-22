@@ -95,7 +95,7 @@ beforeEach(function (): void {
 });
 
 test('manifesto de bordo: pagina html mostra passageiros e tripulacao', function (): void {
-    $controller = new ManifestoBordoController($this->viagemRepo);
+    $controller = $GLOBALS['container']->make(ManifestoBordoController::class);
     $response = $controller->show((string) $this->viagem->id);
 
     expect($response->getStatusCode())->toBe(200);
@@ -107,7 +107,7 @@ test('manifesto de bordo: pagina html mostra passageiros e tripulacao', function
 });
 
 test('manifesto de bordo: endpoint dados retorna totais e listas', function (): void {
-    $controller = new ManifestoBordoController($this->viagemRepo);
+    $controller = $GLOBALS['container']->make(ManifestoBordoController::class);
     $response = $controller->dados((string) $this->viagem->id);
 
     expect($response->getStatusCode())->toBe(200);
@@ -122,7 +122,7 @@ test('manifesto de bordo: endpoint dados retorna totais e listas', function (): 
 });
 
 test('manifesto de bordo: pdf INAMAR e gerado', function (): void {
-    $controller = new ManifestoBordoController($this->viagemRepo);
+    $controller = $GLOBALS['container']->make(ManifestoBordoController::class);
     $response = $controller->pdf((string) $this->viagem->id);
 
     expect($response->getStatusCode())->toBe(200);

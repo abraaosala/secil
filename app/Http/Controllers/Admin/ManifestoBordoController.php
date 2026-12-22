@@ -4,32 +4,42 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Domain\Viagens\Repositories\ViagemRepositoryInterface;
-use App\Infrastructure\Persistence\Eloquent\Navios\Navio as EloquentNavio;
-use App\Infrastructure\Persistence\Eloquent\Navios\TripulacaoEmbarcada;
-use App\Infrastructure\Persistence\Eloquent\Passageiros\Passagem as EloquentPassagem;
-use App\Infrastructure\Persistence\Eloquent\Porto as EloquentPorto;
+use App\Domain\Checkin\Entities\RelatorioBordo;
+use App\Domain\Checkin\Services\AlertaOperacionalService;
+use App\Domain\Checkin\Services\AuditoriaCheckinService;
+use App\Domain\Checkin\Services\ManifestoBordoService;
+use App\Domain\Checkin\Services\RelatorioBordoService;
+use App\Domain\Checkin\ValueObjects\CheckinContexto;
+use App\Domain\Shared\Enums\StatusRelatorioBordo;
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Illuminate\Support\Collection;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 final class ManifestoBordoController
 {
     public function __construct(
-        private readonly ViagemRepositoryInterface $viagemRepo,
+        private readonly ManifestoBordoService $manifestoService,
+        private readonly RelatorioBordoService $relatorioService,
+        private readonly AuditoriaCheckinService $auditoriaService,
+        private readonly AlertaOperacionalService $alertaService,
     ) {}
 
     public function show(string $viagemId): Response
     {
-        $dados = $this->carregarDados($viagemId);
+        $dados = $this->manifestoService->carregarDados($viagemId);
+        $dados['relatorios'] = $this->relatorioService->listar(['viagem_id' => $viagemId]);
+        $dados['ultimoRelatorio'] = $dados['relatorios']->first();
+        $dados['auditorias'] = $this->auditoriaService->porViagem($viagemId, 20);
+        $dados['alertas'] = $this->alertaService->listar(['viagem_id' => $viagemId, 'status' => 'aberta']);
 
         return new Response(view('admin.viagens.manifesto', $dados));
     }
 
     public function dados(string $viagemId): JsonResponse
     {
-        $dados = $this->carregarDados($viagemId);
+        $dados = $this->manifestoService->carregarDados($viagemId);
 
         $passagens = [];
         foreach ($dados['passagens'] as $p) {
@@ -56,18 +66,58 @@ final class ManifestoBordoController
             ];
         }
 
+        $ultimoRelatorio = $this->relatorioService->ultimoPorViagem($viagemId);
+
         return new JsonResponse([
             'totais' => $dados['totais'],
             'passagens' => $passagens,
             'tripulantes' => $tripulantes,
+            'relatorio' => $ultimoRelatorio !== null ? [
+                'id' => $ultimoRelatorio->id,
+                'codigo' => $ultimoRelatorio->codigo,
+                'status' => $ultimoRelatorio->status->value,
+                'status_label' => $ultimoRelatorio->status->label(),
+                'protocolo_inamar' => $ultimoRelatorio->protocoloInamar,
+                'gerado_em' => $ultimoRelatorio->geradoEm?->format('d/m/Y H:i:s'),
+                'enviado_em' => $ultimoRelatorio->enviadoEm?->format('d/m/Y H:i:s'),
+                'hash_sha256' => $ultimoRelatorio->hashSha256,
+                'assinatura_sha256' => $ultimoRelatorio->assinaturaSha256,
+            ] : null,
             'atualizado_em' => now()->format('H:i:s'),
         ]);
     }
 
+    public function gerarRelatorio(string $viagemId, ?CheckinContexto $contexto = null): RelatorioBordo
+    {
+        return $this->relatorioService->gerar($viagemId, $contexto);
+    }
+
+    public function enviarRelatorio(string $relatorioId, ?CheckinContexto $contexto = null): RelatorioBordo
+    {
+        return $this->relatorioService->submeter($relatorioId);
+    }
+
+    public function registrarRespostaInamar(string $relatorioId, StatusRelatorioBordo $estado, ?string $resposta = null): RelatorioBordo
+    {
+        return $this->relatorioService->registrarResposta($relatorioId, $estado, resposta: $resposta);
+    }
+
+    /** @return Collection<int, RelatorioBordo> */
+    public function listarRelatorios(array $filtros = []): Collection
+    {
+        return $this->relatorioService->listar($filtros);
+    }
+
+    public function encontrarRelatorio(string $id): ?RelatorioBordo
+    {
+        return $this->relatorioService->findById($id);
+    }
+
     public function pdf(string $viagemId): Response
     {
-        $dados = $this->carregarDados($viagemId);
+        $dados = $this->manifestoService->carregarDados($viagemId);
         $dados['geradoEm'] = now()->format('d/m/Y H:i:s');
+        $dados['relatorio'] = $this->relatorioService->ultimoPorViagem($viagemId);
 
         $html = view('admin.viagens.manifesto-pdf', $dados);
 
@@ -87,73 +137,5 @@ final class ManifestoBordoController
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'inline; filename="'.$filename.'"',
         ]);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function carregarDados(string $viagemId): array
-    {
-        $viagem = $this->viagemRepo->findById($viagemId);
-
-        if (! $viagem) {
-            abort(404, 'Viagem nao encontrada');
-        }
-
-        $navio = EloquentNavio::find($viagem->navioId);
-        $portoOrigem = EloquentPorto::find($viagem->portoOrigemId);
-        $portoDestino = EloquentPorto::find($viagem->portoDestinoId);
-
-        $passagens = EloquentPassagem::query()
-            ->with(['passageiro', 'documentoUsado', 'bagagens', 'reserva'])
-            ->where('partida_id', $viagemId)
-            ->orderByRaw("CASE status WHEN 'embarcado' THEN 0 WHEN 'confirmada' THEN 1 WHEN 'emitida' THEN 2 WHEN 'desembarcado' THEN 3 WHEN 'no_show' THEN 4 WHEN 'cancelada' THEN 5 ELSE 9 END")
-            ->orderBy('assento_camarote')
-            ->get();
-
-        $tripulantes = TripulacaoEmbarcada::query()
-            ->where('viagem_id', $viagemId)
-            ->orderBy('cargo')
-            ->orderBy('nome_completo')
-            ->get();
-
-        $totalPassagens = $passagens->count();
-        $embarcados = $passagens->where('status', 'embarcado')->count();
-        $desembarcados = $passagens->where('status', 'desembarcado')->count();
-        $confirmados = $passagens->where('status', 'confirmada')->count();
-        $emitidos = $passagens->where('status', 'emitida')->count();
-        $noShow = $passagens->where('status', 'no_show')->count();
-        $cancelados = $passagens->where('status', 'cancelada')->count();
-
-        $totalBagagens = 0;
-        $pesoTotalBagagens = 0.0;
-        foreach ($passagens as $passagem) {
-            foreach ($passagem->bagagens as $bagagem) {
-                $totalBagagens++;
-                $pesoTotalBagagens += (float) $bagagem->peso_kg;
-            }
-        }
-
-        return [
-            'viagem' => $viagem,
-            'navio' => $navio,
-            'portoOrigem' => $portoOrigem,
-            'portoDestino' => $portoDestino,
-            'passagens' => $passagens,
-            'tripulantes' => $tripulantes,
-            'totais' => [
-                'passagens' => $totalPassagens,
-                'embarcados' => $embarcados,
-                'desembarcados' => $desembarcados,
-                'confirmados' => $confirmados,
-                'emitidos' => $emitidos,
-                'no_show' => $noShow,
-                'cancelados' => $cancelados,
-                'pendentes' => $confirmados + $emitidos,
-                'tripulantes' => $tripulantes->count(),
-                'bagagens' => $totalBagagens,
-                'peso_bagagens_kg' => $pesoTotalBagagens,
-            ],
-        ];
     }
 }
