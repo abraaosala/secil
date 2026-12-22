@@ -17,33 +17,35 @@
 
     @stack('head')
 </head>
-<body class="layout" x-data="{ sidebarOpen: false, sidebarCollapsed: false }">
+<body
+    class="layout"
+    x-data="{
+        sidebarOpen: false,
+        sidebarCollapsed: false,
+        toggleSidebar() {
+            if (window.innerWidth >= 1024) {
+                this.sidebarCollapsed = !this.sidebarCollapsed;
+                this.sidebarOpen = false;
+            } else {
+                this.sidebarOpen = false;
+            }
+        }
+    }"
+    @keydown.escape.window="sidebarOpen = false"
+    @resize.window="if (window.innerWidth >= 1024) sidebarOpen = false"
+>
     <!-- Sidebar Overlay (mobile) -->
     <div
         class="sidebar-overlay"
         :class="{ visible: sidebarOpen }"
         @click="sidebarOpen = false"
-        x-show="sidebarOpen"
-        x-transition:enter="transition-opacity duration-200"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition-opacity duration-200"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
         aria-hidden="true"
     ></div>
 
     <!-- Sidebar -->
     <aside
         class="sidebar flex flex-col"
-        :class="{ collapsed: sidebarCollapsed }"
-        x-show="!sidebarCollapsed || sidebarOpen"
-        x-transition:enter="transition-transform duration-200 ease-out"
-        x-transition:enter-start="-translate-x-full"
-        x-transition:enter-end="translate-x-0"
-        x-transition:leave="transition-transform duration-200 ease-in"
-        x-transition:leave-start="translate-x-0"
-        x-transition:leave-end="-translate-x-full"
+        :class="{ collapsed: sidebarCollapsed, open: sidebarOpen }"
         role="navigation"
         aria-label="Navegação principal"
     >
@@ -57,9 +59,9 @@
                 <span class="nav-text font-semibold text-lg">Secil Marítima</span>
             </a>
             <button
-                @click="sidebarCollapsed = !sidebarCollapsed"
+                @click="toggleSidebar()"
                 class="p-2 rounded-lg text-sand-100/60 hover:text-sand-100 hover:bg-ocean-700 transition-colors min-h-[48px] min-w-[48px]"
-                :aria-label="sidebarCollapsed ? 'Expandir menu' : 'Colapsar menu'"
+                :aria-label="sidebarCollapsed ? 'Expandir menu' : 'Fechar/Colapsar menu'"
                 :aria-expanded="!sidebarCollapsed"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -199,10 +201,10 @@
             <div class="flex items-center justify-between h-16 px-4 sm:px-6">
                 <div class="flex items-center gap-4">
                     <button
-                        @click="sidebarOpen = true"
+                        @click="sidebarOpen = !sidebarOpen"
                         class="lg:hidden p-2 rounded-lg text-ocean-700 hover:bg-sand-300 transition-colors min-h-[48px] min-w-[48px]"
-                        aria-label="Abrir menu"
-                        aria-expanded="false"
+                        aria-label="Abrir ou fechar menu"
+                        :aria-expanded="sidebarOpen"
                     >
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -228,7 +230,7 @@
                             @click="open = !open"
                             class="flex items-center gap-2 p-2 rounded-lg hover:bg-sand-300 transition-colors min-h-[48px] min-w-[48px]"
                             aria-label="Menu do usuário"
-                            aria-expanded="false"
+                            :aria-expanded="open"
                             aria-haspopup="true"
                         >
                             <div class="w-8 h-8 rounded-full bg-ocean-700 flex items-center justify-center">
@@ -244,6 +246,7 @@
 
                         <div
                             x-show="open"
+                            x-cloak
                             x-transition:enter="transition ease-out duration-100"
                             x-transition:enter-start="transform opacity-0 scale-95"
                             x-transition:enter-end="transform opacity-100 scale-100"
@@ -251,6 +254,7 @@
                             x-transition:leave-start="transform opacity-100 scale-100"
                             x-transition:leave-end="transform opacity-0 scale-95"
                             @click.outside="open = false"
+                            @keydown.escape.window="open = false"
                             class="absolute right-0 mt-2 w-48 bg-sand-100 border border-sand-300 rounded-lg shadow-lg py-1 z-50"
                             role="menu"
                         >
