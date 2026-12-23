@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Application\Services\FlashService;
+use App\Core\Security\CsrfTokenManager;
 use App\Core\Session\Session;
 use App\Domain\Auth\Repositories\EloquentUserRepository;
 use App\Domain\Auth\Repositories\UserRepositoryInterface;
+use App\Domain\Auth\Services\AuthorizationService;
 use App\Domain\Auth\Services\AuthService;
 use App\Domain\Checkin\Jobs\ProcessarRelatoriosBordoJob;
 use App\Domain\Checkin\Repositories\AlertaOperacionalRepositoryInterface;
@@ -45,9 +47,13 @@ use App\Domain\Viagens\Services\ViagemService;
 use App\Http\Controllers\Admin\ManifestoBordoController;
 use App\Http\Controllers\Admin\RelatorioBordoController;
 use App\Http\Middleware\AuthMiddleware;
+use App\Http\Middleware\AuthorizeMiddleware;
 use App\Http\Middleware\GuestMiddleware;
+use App\Http\Middleware\ThrottleRequests;
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Support\Facades\Route;
 use Dotenv\Dotenv;
+use Illuminate\Cache\CacheManager;
 use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Container\Container;
 use Illuminate\Database\Capsule\Manager as Capsule;
@@ -87,7 +93,9 @@ if (env('APP_DEBUG', true)) {
 }
 
 $container = new Container;
+$GLOBALS['container'] = $container;
 Container::setInstance($container);
+Facade::clearResolvedInstances();
 Facade::setFacadeApplication($container);
 
 // Config
@@ -114,6 +122,11 @@ $container->instance('events', $events);
 // Filesystem
 $filesystem = new Filesystem;
 $container->instance('files', $filesystem);
+
+// Cache (array por omissão; file para throttle persistente entre pedidos)
+$cacheManager = new CacheManager($container);
+$container->instance('cache', $cacheManager);
+$container->singleton(CacheManager::class, fn () => $cacheManager);
 
 // Validation (Illuminate\Validation without Laravel framework)
 $translationLoader = new FileLoader(
@@ -164,6 +177,14 @@ $validationFactory->setPresenceVerifier(
 // Repositories & Services
 $container->singleton(Session::class, function () {
     return new Session;
+});
+
+$container->singleton(CsrfTokenManager::class, function ($container) {
+    return new CsrfTokenManager($container->make(Session::class));
+});
+
+$container->singleton(AuthorizationService::class, function () {
+    return new AuthorizationService;
 });
 
 $container->singleton(PortoRepositoryInterface::class, function () {
@@ -361,6 +382,9 @@ $container->bind(CallableDispatcherContract::class, function ($container) {
 
 $router->aliasMiddleware('auth', AuthMiddleware::class);
 $router->aliasMiddleware('guest', GuestMiddleware::class);
+$router->aliasMiddleware('csrf', VerifyCsrfToken::class);
+$router->aliasMiddleware('authorize', AuthorizeMiddleware::class);
+$router->aliasMiddleware('throttle', ThrottleRequests::class);
 
 $routes = $router->getRoutes();
 

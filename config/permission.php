@@ -201,6 +201,8 @@ return [
          * file. Using 'default' here means to use the `default` set in cache.php.
          */
 
-        'store' => 'default',
+        // Array store keeps permission checks fresh in this manually wired container
+        // (seeder runs outside Eloquent events, so a persistent cache would go stale).
+        'store' => 'array',
     ],
 ];

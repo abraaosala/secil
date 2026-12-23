@@ -20,6 +20,7 @@
         <div class="flex gap-2 flex-wrap">
             @if ($reserva->estaPendente())
                 <form method="POST" action="{{ url('/admin/reservas/' . $reserva->id . '/confirmar') }}">
+                    {!! csrf_field() !!}
                                 <select name="forma_pagamento" class="select w-auto" required>
                         <option value="multicaixa">Multicaixa</option>
                         <option value="referencia_multicaixa">Referência Multicaixa</option>
@@ -34,6 +35,7 @@
                     </button>
                 </form>
                 <form method="POST" action="{{ url('/admin/reservas/' . $reserva->id . '/cancelar') }}" onsubmit="return confirm('Cancelar esta reserva?');">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
                 </form>
             @endif
@@ -118,6 +120,7 @@
                         <p class="text-sm text-sand-500">Nenhuma passagem emitida para esta reserva.</p>
                         @if ($reserva->estaConfirmada())
                             <form method="POST" action="{{ url('/admin/passagens/emitir') }}" class="mt-3">
+                                {!! csrf_field() !!}
                                                         <input type="hidden" name="reserva_id" value="{{ $reserva->id }}">
                                 <div class="form-row form-row-2">
                                     <div class="form-group">
@@ -145,6 +148,7 @@
                 <div class="card-body space-y-2">
                     @if ($reserva->estaPendente())
                         <form method="POST" action="{{ url('/admin/reservas/' . $reserva->id . '/confirmar') }}">
+                            {!! csrf_field() !!}
                                                 <select name="forma_pagamento" class="select w-full mb-2" required>
                                 <option value="multicaixa">Multicaixa</option>
                                 <option value="referencia_multicaixa">Referência Multicaixa</option>
@@ -156,12 +160,14 @@
                             <button type="submit" class="btn btn-success w-full">Confirmar Reserva</button>
                         </form>
                         <form method="POST" action="{{ url('/admin/reservas/' . $reserva->id . '/cancelar') }}" onsubmit="return confirm('Cancelar esta reserva?');">
+                            {!! csrf_field() !!}
                                                 <button type="submit" class="btn btn-danger w-full">Cancelar Reserva</button>
                         </form>
                     @endif
 
                     @if ($reserva->estaConfirmada() && !$reserva->partidaId)
                         <form method="POST" action="{{ url('/admin/reservas/' . $reserva->id . '/partida') }}" class="space-y-2">
+                            {!! csrf_field() !!}
                                                 <label class="label">Atribuir Partida</label>
                             <select name="partida_id" class="select" required>
                                 <option value="">Selecione...</option>

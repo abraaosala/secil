@@ -16,6 +16,7 @@
     </div>
 
     <form method="POST" action="{{ url('/admin/viagens') }}" class="card">
+        {!! csrf_field() !!}
         <div class="card-body space-y-6">
             <!-- Identificação -->
             <fieldset>

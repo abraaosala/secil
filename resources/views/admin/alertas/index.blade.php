@@ -59,6 +59,7 @@
                                 <td>
                                     @if($linha['status'] === 'aberta')
                                         <form method="POST" action="{{ url('/admin/alertas/' . $linha['id'] . '/resolver') }}">
+                                            {!! csrf_field() !!}
                                             <button type="submit" class="btn btn-secondary btn-sm">Resolver</button>
                                         </form>
                                     @else

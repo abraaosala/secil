@@ -24,6 +24,7 @@
         </div>
         @if($relatorio->podeEnviar())
             <form method="POST" action="{{ url('/admin/relatorios/' . $relatorio->id . '/enviar') }}">
+                {!! csrf_field() !!}
                 <button type="submit" class="btn btn-primary">Enviar à INAMAR</button>
             </form>
         @endif
@@ -86,6 +87,7 @@
             <div class="card-body">
                 @if($relatorio->aguardaResposta())
                     <form method="POST" action="{{ url('/admin/relatorios/' . $relatorio->id . '/resposta') }}" class="space-y-4 max-w-[640px]">
+                        {!! csrf_field() !!}
                         <div>
                             <label class="label" for="estado">Estado</label>
                             <select id="estado" name="status" class="select w-full" required>

@@ -18,20 +18,24 @@
         <div class="flex gap-2 flex-wrap">
             @if ($bagagem->status === 'registrada')
                 <form method="POST" action="{{ url('/admin/bagagens/' . $bagagem->id . '/embarcar') }}">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-primary">Embarcar</button>
                 </form>
             @elseif ($bagagem->status === 'embarcada')
                 <form method="POST" action="{{ url('/admin/bagagens/' . $bagagem->id . '/desembarcar') }}">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-warning">Desembarcar</button>
                 </form>
             @elseif ($bagagem->status === 'desembarcada')
                 <form method="POST" action="{{ url('/admin/bagagens/' . $bagagem->id . '/entregar') }}">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-success">Entregar</button>
                 </form>
             @endif
 
             @if (!in_array($bagagem->status, ['entregue', 'extraviada']))
                 <form method="POST" action="{{ url('/admin/bagagens/' . $bagagem->id . '/extraviar') }}" onsubmit="return confirm('Marcar esta bagagem como extraviada?');">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-danger btn-sm">Marcar extraviada</button>
                 </form>
             @endif
@@ -87,6 +91,7 @@
                 </div>
                 <div class="card-body">
                     <form method="POST" action="{{ url('/admin/bagagens/' . $bagagem->id . '/peso') }}" class="flex gap-3 items-end">
+                        {!! csrf_field() !!}
                                         <div class="form-group flex-1 mb-0">
                             <label for="peso_kg" class="label">Peso (kg)</label>
                             <input type="number" id="peso_kg" name="peso_kg" value="{{ $bagagem->pesoKg }}" step="0.1" min="0" max="100" required class="input">

@@ -109,6 +109,7 @@
                 PDF INAMAR
             </a>
             <form method="POST" action="{{ url('/admin/viagens/' . $viagem->id . '/manifesto/enviar') }}">
+                {!! csrf_field() !!}
                 <button type="submit" class="btn btn-secondary btn-sm">Gerar e Enviar INAMAR</button>
             </form>
             <a href="{{ url('/admin/relatorios') }}" class="btn btn-ghost btn-sm">Relatórios</a>
@@ -122,6 +123,7 @@
                 <p class="text-sm text-sand-500">Assinatura SHA256 do manifesto e estado do envio à autoridade marítima.</p>
             </div>
             <form method="POST" action="{{ url('/admin/viagens/' . $viagem->id . '/manifesto/relatorio') }}">
+                {!! csrf_field() !!}
                 <button type="submit" class="btn btn-primary btn-sm">Gerar nova versão</button>
             </form>
         </div>

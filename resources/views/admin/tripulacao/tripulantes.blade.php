@@ -70,6 +70,7 @@
         </div>
         <div class="card-body">
             <form method="POST" action="{{ url('/admin/tripulacao/viagem/'.$viagem->id.'/tripulantes') }}" class="space-y-4">
+                {!! csrf_field() !!}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="form-group">
                         <label for="cargo" class="label">Cargo <span class="text-crimson-500">*</span></label>
@@ -168,6 +169,7 @@
                                             <span class="badge badge-success">Validado</span>
                                         @elseif ($t->documentoTipo && $t->documentoNumero && $t->documentoValidade && !$t->documentoValidade->lt(\Carbon\CarbonImmutable::now()))
                                             <form method="POST" action="{{ url('/admin/tripulacao/tripulante/'.$t->id.'/validar') }}" class="inline">
+                                                {!! csrf_field() !!}
                                                 <button type="submit" class="btn btn-ghost btn-sm btn-success" onclick="return confirm('Validar este tripulante para INAMAR?')">
                                                     <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -180,6 +182,7 @@
                                     </td>
                                     <td class="text-center">
                                         <form method="POST" action="{{ url('/admin/tripulacao/tripulante/'.$t->id.'/delete') }}" class="inline">
+                                            {!! csrf_field() !!}
                                             <button type="submit" class="btn btn-ghost btn-sm btn-error" onclick="return confirm('Remover este tripulante?')">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -216,6 +219,7 @@
                             <div class="text-sm text-sand-600">{{ $t->cargo }} - {{ $t->documentoTipo ?? 'sem documento' }} {{ $t->documentoNumero ?? '' }}</div>
                         </div>
                         <form method="POST" action="{{ url('/admin/tripulacao/tripulante/'.$t->id.'/validar') }}" class="inline">
+                            {!! csrf_field() !!}
                             <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Validar este tripulante para INAMAR?')">Validar</button>
                         </form>
                     </li>

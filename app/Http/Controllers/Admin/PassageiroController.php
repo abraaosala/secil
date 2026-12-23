@@ -170,7 +170,32 @@ final class PassageiroController
 
         $arquivoPath = null;
         if ($request->hasFile('arquivo')) {
-            $arquivoPath = $request->file('arquivo')->store('documentos/passageiros/'.$id, 'public');
+            $arquivo = $request->file('arquivo');
+            $extensoesPermitidas = [
+                'pdf' => 'application/pdf',
+                'jpg' => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'png' => 'image/png',
+            ];
+
+            $extensao = strtolower((string) $arquivo->getClientOriginalExtension());
+            $mimeReal = (string) (new finfo(FILEINFO_MIME_TYPE))->file($arquivo->getRealPath() ?: '');
+
+            if (! isset($extensoesPermitidas[$extensao]) || $extensoesPermitidas[$extensao] !== $mimeReal) {
+                flash()->error('Tipo de ficheiro não permitido. Envie apenas PDF, JPG ou PNG.');
+
+                return back();
+            }
+
+            $idSeguro = preg_replace('/[^0-9A-Za-z_-]/', '', $id) ?: 'desconhecido';
+            $diretorio = __DIR__.'/../../../../storage/app/documentos/passageiros/'.$idSeguro;
+            if (! is_dir($diretorio) && ! mkdir($diretorio, 0750, true) && ! is_dir($diretorio)) {
+                throw new RuntimeException('Não foi possível criar o diretório de documentos.');
+            }
+
+            $nomeSeguro = bin2hex(random_bytes(16)).'.'.$extensao;
+            $arquivo->move($diretorio, $nomeSeguro);
+            $arquivoPath = 'documentos/passageiros/'.$idSeguro.'/'.$nomeSeguro;
         }
 
         try {
