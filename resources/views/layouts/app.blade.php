@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Secil Marítima - Sistema de Gestão de Passageiros e Terminais">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Secil Marítima' }} - Secil Marítima</title>
 
     <!-- Tailwind CSS (compiled) -->
@@ -73,6 +74,7 @@
         <!-- Navigation -->
         <nav class="flex-1 py-4 overflow-y-auto" aria-label="Menu principal">
             <ul class="space-y-1" role="list">
+                @if (can_permission('dashboard.ver'))
                 <li>
                     <a href="{{ url('/admin/dashboard') }}"
                        class="nav-link"
@@ -84,6 +86,8 @@
                         <span class="nav-text">Dashboard</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('passageiros.ver'))
                 <li class="pt-2 mt-2 border-t border-ocean-700">
                     <a href="{{ url('/admin/passageiros') }}"
                        class="nav-link"
@@ -95,6 +99,8 @@
                         <span class="nav-text">Passageiros</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('reservas.ver'))
                 <li>
                     <a href="{{ url('/admin/reservas') }}"
                        class="nav-link"
@@ -106,6 +112,8 @@
                         <span class="nav-text">Reservas</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('passagens.ver'))
                 <li>
                     <a href="{{ url('/admin/passagens') }}"
                        class="nav-link"
@@ -117,6 +125,8 @@
                         <span class="nav-text">Passagens</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('bagagens.ver'))
                 <li>
                     <a href="{{ url('/admin/bagagens') }}"
                        class="nav-link"
@@ -128,7 +138,9 @@
                         <span class="nav-text">Bagagens</span>
                     </a>
                 </li>
+                @endif
 
+                @if (can_permission('navios.ver'))
                 <li class="pt-4 mt-4 border-t border-ocean-700">
                     <a href="{{ url('/admin/navios') }}"
                        class="nav-link"
@@ -140,6 +152,8 @@
                         <span class="nav-text">Navios</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('viagens.ver'))
                 <li>
                     <a href="{{ url('/admin/viagens') }}"
                        class="nav-link"
@@ -151,6 +165,8 @@
                         <span class="nav-text">Viagens</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('tripulacao.ver'))
                 <li>
                     <a href="{{ url('/admin/tripulacao/viagens') }}"
                        class="nav-link"
@@ -162,7 +178,9 @@
                         <span class="nav-text">Tripulação Mínima</span>
                     </a>
                 </li>
+                @endif
 
+                @if (can_permission('relatorio_bordo.ver'))
                 <li class="pt-4 mt-4 border-t border-ocean-700">
                     <a href="{{ url('/admin/relatorios') }}"
                        class="nav-link"
@@ -174,6 +192,8 @@
                         <span class="nav-text">Relatórios INAMAR</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('auditoria.ver'))
                 <li>
                     <a href="{{ url('/admin/auditoria') }}"
                        class="nav-link"
@@ -185,6 +205,8 @@
                         <span class="nav-text">Auditoria</span>
                     </a>
                 </li>
+                @endif
+                @if (can_permission('alertas.ver'))
                 <li>
                     <a href="{{ url('/admin/alertas') }}"
                        class="nav-link"
@@ -196,7 +218,9 @@
                         <span class="nav-text">Alertas Operacionais</span>
                     </a>
                 </li>
+                @endif
 
+                @if (can_permission('terminal.operar'))
                 <li class="pt-4 mt-4 border-t border-ocean-700">
                     <a href="{{ url('/terminal') }}"
                        class="nav-link"
@@ -208,6 +232,7 @@
                         <span class="nav-text">Terminal Check-in</span>
                     </a>
                 </li>
+                @endif
             </ul>
         </nav>
 
@@ -223,7 +248,10 @@
                     <p class="text-xs text-sand-100 truncate">{{ session()->get("user_name", "Operador") }}</p>
                     <p class="text-[11px] text-sand-100/60 truncate">{{ session()->get("user_email", "operacoes@secil.co.ao") }}</p>
                 </div>
-                <a href="{{ url('/logout') }}" class="nav-text text-sand-100/70 hover:text-white text-xs" title="Sair">Sair</a>
+                <form method="POST" action="{{ url('/logout') }}" class="nav-text">
+                    {!! csrf_field() !!}
+                    <button type="submit" class="text-sand-100/70 hover:text-white text-xs" title="Sair">Sair</button>
+                </form>
             </div>
         </div>
     </aside>
@@ -298,7 +326,10 @@
                             <a href="#" class="block px-4 py-2 text-sm text-ocean-700 hover:bg-sand-300" role="menuitem">Perfil</a>
                             <a href="#" class="block px-4 py-2 text-sm text-ocean-700 hover:bg-sand-300" role="menuitem">Configurações</a>
                             <hr class="my-1 border-sand-300">
-                            <a href="{{ url('/logout') }}" class="block px-4 py-2 text-sm text-crimson-600 hover:bg-sand-300" role="menuitem">Sair</a>
+                            <form method="POST" action="{{ url('/logout') }}">
+                                {!! csrf_field() !!}
+                                <button type="submit" class="w-full text-left block px-4 py-2 text-sm text-crimson-600 hover:bg-sand-300" role="menuitem">Sair</button>
+                            </form>
                         </div>
                     </div>
                 </div>

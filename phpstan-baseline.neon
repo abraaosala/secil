@@ -1156,7 +1156,17 @@ parameters:
 			path: app/Http/Controllers/Admin/PassageiroController.php
 
 		-
+			message: "#^Instantiated class App\\\\Http\\\\Controllers\\\\Admin\\\\RuntimeException not found\\.$#"
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
 			message: "#^Property App\\\\Http\\\\Controllers\\\\Admin\\\\PassageiroController\\:\\:\\$repo is never read, only written\\.$#"
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
+			message: "#^Throwing object of an unknown class App\\\\Http\\\\Controllers\\\\Admin\\\\RuntimeException\\.$#"
 			count: 1
 			path: app/Http/Controllers/Admin/PassageiroController.php
 
@@ -1181,52 +1191,12 @@ parameters:
 			path: app/Http/Controllers/Admin/ViagemController.php
 
 		-
-			message: "#^Class BagagemService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
+			message: "#^Using nullsafe method call on non\\-nullable type Illuminate\\\\Routing\\\\Route\\. Use \\-\\> instead\\.$#"
+			count: 2
+			path: app/Http/Middleware/AuthorizeMiddleware.php
 
 		-
-			message: "#^Class CheckinPassageiroService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Class PassageiroService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Class PassagemService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Class ReservaService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Instantiated class BagagemService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Instantiated class CheckinPassageiroService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Instantiated class PassageiroService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Instantiated class PassagemService not found\\.$#"
-			count: 1
-			path: bootstrap/app.php
-
-		-
-			message: "#^Instantiated class ReservaService not found\\.$#"
+			message: "#^Parameter \\#1 \\$app of class Illuminate\\\\Cache\\\\CacheManager constructor expects Illuminate\\\\Contracts\\\\Foundation\\\\Application, Illuminate\\\\Container\\\\Container given\\.$#"
 			count: 1
 			path: bootstrap/app.php
 

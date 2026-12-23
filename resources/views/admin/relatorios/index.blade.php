@@ -19,6 +19,7 @@
             <p class="mt-1 text-sm text-sand-500">Manifesto assinado com SHA256, estados de envio INAMAR e processamento periódico.</p>
         </div>
         <form method="POST" action="{{ url('/admin/relatorios/processar') }}">
+            {!! csrf_field() !!}
             <button type="submit" class="btn btn-primary">Processar INAMAR</button>
         </form>
     </div>

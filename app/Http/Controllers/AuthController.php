@@ -38,6 +38,9 @@ final class AuthController
             return back();
         }
 
+        session()->regenerate();
+        csrf()->regenerate();
+
         session()->set('user_id', $user->id);
         session()->set('user_name', $user->name);
         session()->set('user_email', $user->email);

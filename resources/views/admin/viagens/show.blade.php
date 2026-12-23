@@ -43,6 +43,7 @@
             </a>
 
             <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/delete') }}" class="inline">
+                {!! csrf_field() !!}
                 <button type="submit" class="btn btn-error" onclick="return confirm('Tem certeza que deseja cancelar esta viagem?')">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -186,32 +187,39 @@
             <div class="flex flex-wrap gap-2">
                 @if ($viagem->status === 'programada')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/abrir-checkin') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Abrir check-in para esta viagem?')">Abrir Check-in</button>
                     </form>
                 @elseif ($viagem->status === 'checkin_aberto')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/iniciar-embarque') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Iniciar embarque?')">Iniciar Embarque</button>
                     </form>
                 @elseif ($viagem->status === 'embarcando')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/partir') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Confirmar partida da viagem?')">Partir</button>
                     </form>
                 @elseif ($viagem->status === 'partida')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/em-transito') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary">Em Trânsito</button>
                     </form>
                 @elseif ($viagem->status === 'em_transito')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/chegar') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Registrar chegada?')">Chegar</button>
                     </form>
                 @elseif ($viagem->status === 'chegada')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/concluir') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-success">Concluir</button>
                     </form>
                 @endif
 
                 @if (in_array($viagem->status, ['programada', 'checkin_aberto', 'embarcando', 'partida', 'em_transito']))
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/cancelar') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-error" onclick="return confirm('Tem certeza que deseja cancelar esta viagem?')">Cancelar</button>
                     </form>
                 @endif

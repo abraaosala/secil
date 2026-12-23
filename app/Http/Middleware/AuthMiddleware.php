@@ -6,6 +6,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 final class AuthMiddleware
@@ -13,6 +14,13 @@ final class AuthMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if (! session()->has('user_id')) {
+            if ($request->expectsJson() || str_starts_with($request->getPathInfo(), '/terminal/')) {
+                return new JsonResponse([
+                    'success' => false,
+                    'message' => 'Autenticação necessária.',
+                ], 401);
+            }
+
             flash()->error('Faça login para continuar.');
 
             return redirect(url('/login'));

@@ -33,6 +33,7 @@
                     @endif
 
                     <form method="POST" action="{{ url('/login') }}" class="space-y-4">
+                        {!! csrf_field() !!}
                         <div>
                             <label for="email" class="label">Email</label>
                             <input id="email" name="email" type="email" class="input" value="{{ old('email', '') }}" required autocomplete="email" autofocus>
