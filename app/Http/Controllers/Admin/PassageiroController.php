@@ -179,7 +179,7 @@ final class PassageiroController
             ];
 
             $extensao = strtolower((string) $arquivo->getClientOriginalExtension());
-            $mimeReal = (string) (new finfo(FILEINFO_MIME_TYPE))->file($arquivo->getRealPath() ?: '');
+            $mimeReal = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($arquivo->getRealPath() ?: '');
 
             if (! isset($extensoesPermitidas[$extensao]) || $extensoesPermitidas[$extensao] !== $mimeReal) {
                 flash()->error('Tipo de ficheiro não permitido. Envie apenas PDF, JPG ou PNG.');

@@ -104,16 +104,16 @@ jobs:
       - name: Prepare environment
         run: |
           cp .env.example .env
-          php -r '$p = __DIR__."/.env"; $e = file_exists($p) ? file_get_contents($p) : ""; foreach (["APP_ENV"=>"testing","APP_DEBUG"=>"false","DB_CONNECTION"=>"mysql","DB_HOST"=>"127.0.0.1","DB_PORT"=>"3306","DB_DATABASE"=>"secil","DB_USERNAME"=>"root","DB_PASSWORD"=>""] as $k=>$v){ $e = preg_match("/^".preg_quote($k,"/")."=.*/m", $e) ? preg_replace("/^".preg_quote($k,"/")."=.*/m", $k."=".$v, $e) : $e.(str_ends_with($e, "\n") || $e==="" ? "" : "\n").$k."=".$v."\n"; } file_put_contents($p, $e);'
+          php -r '$p = getcwd()."/.env"; $e = file_exists($p) ? file_get_contents($p) : ""; foreach (["APP_ENV"=>"testing","APP_DEBUG"=>"false","DB_CONNECTION"=>"mysql","DB_HOST"=>"127.0.0.1","DB_PORT"=>"3306","DB_DATABASE"=>"secil","DB_USERNAME"=>"root","DB_PASSWORD"=>""] as $k=>$v){ $e = preg_match("/^".preg_quote($k,"/")."=.*/m", $e) ? preg_replace("/^".preg_quote($k,"/")."=.*/m", $k."=".$v, $e) : $e.(str_ends_with($e, "\n") || $e==="" ? "" : "\n").$k."=".$v."\n"; } file_put_contents($p, $e);'
           mkdir -p storage/framework/views storage/logs
           chmod -R 777 storage
 
       - name: Migrate and seed database
         run: |
-          php console migrate -n
-          php console db:seed -s RolesAndPermissionsSeeder -n
-          php console db:seed -s PortoSeeder -n
-          php console db:seed -s UserSeeder -n
+          php -d variables_order=EGPCS console migrate -n
+          php -d variables_order=EGPCS console db:seed -s RolesAndPermissionsSeeder -n
+          php -d variables_order=EGPCS console db:seed -s PortoSeeder -n
+          php -d variables_order=EGPCS console db:seed -s UserSeeder -n
 
       - name: Run Pest
         run: ./vendor/bin/pest --ci --colors=always
@@ -231,3 +231,5 @@ jobs:
           if [[ "${{ needs.build.result }}" != "success" ]]; then echo "build failed"; exit 1; fi
           if [[ "${{ needs.audit.result }}" != "success" ]]; then echo "audit failed"; exit 1; fi
           echo "All quality gates passed."
+
+

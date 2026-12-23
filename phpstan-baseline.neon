@@ -1156,17 +1156,7 @@ parameters:
 			path: app/Http/Controllers/Admin/PassageiroController.php
 
 		-
-			message: "#^Call to method file\\(\\) on an unknown class App\\\\Http\\\\Controllers\\\\Admin\\\\finfo\\.$#"
-			count: 1
-			path: app/Http/Controllers/Admin/PassageiroController.php
-
-		-
 			message: "#^Instantiated class App\\\\Http\\\\Controllers\\\\Admin\\\\RuntimeException not found\\.$#"
-			count: 1
-			path: app/Http/Controllers/Admin/PassageiroController.php
-
-		-
-			message: "#^Instantiated class App\\\\Http\\\\Controllers\\\\Admin\\\\finfo not found\\.$#"
 			count: 1
 			path: app/Http/Controllers/Admin/PassageiroController.php
 
