@@ -1,9 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
-
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+/* Preserva classes de componentes montadas dinamicamente nas views (v3 emitia @layer components na íntegra). */
+@source inline("alert alert-error alert-info alert-success alert-warning animate-fade-in animate-slide-in badge badge-amber badge-cargueiro badge-catamaran badge-crimson badge-danger badge-emerald badge-error badge-ferry badge-gray badge-info badge-lancha badge-ocean badge-primary badge-rust badge-secondary badge-success badge-warning btn btn-danger btn-ghost btn-lg btn-primary btn-secondary btn-sm btn-success btn-warning card card-body card-footer card-header flash flash-error flash-info flash-success flash-warning form-group form-row form-row-2 form-row-3 header input input-error label layout main-content nav-icon nav-link nav-text pagination pagination-link qr-code qr-display scrollbar-hide search-input select sidebar sidebar-overlay status-cancelada status-confirmada status-desembarcada status-desembarcado status-embarcada status-embarcado status-emitida status-entregue status-expirada status-extraviada status-no-show status-pendente status-registrada table table-container terminal-btn terminal-search text-balance textarea");
 @layer base {
   :root {
     --color-ocean-900: #0B1D2E;
@@ -60,41 +59,296 @@
   }
 }
 
-@layer components {
-  /* Layout */
-  .layout {
+/* Layout */
+@utility layout {
     @apply min-h-screen flex;
   }
 
-  .sidebar {
+@utility sidebar {
     @apply fixed inset-y-0 left-0 z-40 w-64 bg-ocean-900 transform transition-transform duration-200 ease-out;
   }
 
-  .sidebar.collapsed {
-    @apply w-16;
-  }
-
-  .sidebar-overlay {
+@utility sidebar-overlay {
     @apply fixed inset-0 z-30 bg-black/50 hidden;
   }
 
-  .sidebar-overlay.visible {
-    @apply block;
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-  }
-
-  .main-content {
+@utility main-content {
     @apply flex-1 ml-64 min-h-screen transition-all duration-200;
   }
 
-  .main-content.expanded {
+@utility header {
+    @apply sticky top-0 z-20 bg-sand-100 border-b border-sand-300;
+  }
+
+/* Navigation */
+@utility nav-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sand-100/80 hover:text-sand-100 hover:bg-ocean-700 rounded-lg mx-3 my-1 transition-colors;
+  }
+
+@utility nav-icon {
+    @apply w-5 h-5 flex-shrink-0;
+  }
+
+@utility nav-text {
+    @apply hidden;
+  }
+
+/* Buttons */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed min-h-[48px] min-w-[48px];
+  }
+
+@utility btn-primary {
+    @apply btn bg-ocean-700 text-sand-100 hover:bg-ocean-500 focus-visible:ring-ocean-500;
+  }
+
+@utility btn-secondary {
+    @apply btn bg-sand-300 text-ocean-900 hover:bg-sand-500 focus-visible:ring-sand-500;
+  }
+
+@utility btn-danger {
+    @apply btn bg-crimson-500 text-sand-100 hover:bg-crimson-600 focus-visible:ring-crimson-500;
+  }
+
+@utility btn-success {
+    @apply btn bg-emerald-500 text-sand-100 hover:bg-emerald-600 focus-visible:ring-emerald-500;
+  }
+
+@utility btn-warning {
+    @apply btn bg-amber-500 text-sand-100 hover:bg-amber-600 focus-visible:ring-amber-500;
+  }
+
+@utility btn-ghost {
+    @apply btn bg-transparent text-ocean-700 hover:bg-ocean-500/10 focus-visible:ring-ocean-500;
+  }
+
+@utility btn-sm {
+    @apply px-3 py-1.5 text-xs min-h-[40px] min-w-[40px];
+  }
+
+@utility btn-lg {
+    @apply px-6 py-3 text-base min-h-[56px] min-w-[56px];
+  }
+
+/* Inputs */
+@utility input {
+    @apply w-full px-3 py-2.5 text-sm text-ocean-900 bg-sand-100 border border-sand-300 rounded-lg placeholder:text-sand-500 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent transition-all duration-150 min-h-[48px];
+  }
+
+@utility input-error {
+    @apply border-crimson-500 focus:ring-crimson-500;
+  }
+
+@utility label {
+    @apply block text-xs font-medium text-ocean-700 mb-1.5;
+  }
+
+@utility select {
+    @apply input appearance-none bg-no-repeat bg-right pr-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-size: 1.5em 1.5em;
+  }
+
+@utility textarea {
+    @apply input resize-y min-h-[100px];
+  }
+
+/* Cards */
+@utility card {
+    @apply bg-sand-100 border border-sand-300 rounded-xl overflow-hidden;
+  }
+
+@utility card-header {
+    @apply px-5 py-4 border-b border-sand-300 bg-sand-300/50;
+  }
+
+@utility card-body {
+    @apply p-5;
+  }
+
+@utility card-footer {
+    @apply px-5 py-4 border-t border-sand-300 bg-sand-300/50 flex items-center gap-3;
+  }
+
+/* Tables */
+@utility table-container {
+    @apply overflow-x-auto;
+  }
+
+@utility table {
+    @apply w-full text-sm text-left;
+  }
+
+/* Badges */
+@utility badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+@utility badge-emerald { @apply badge bg-emerald-500/15 text-emerald-700; }
+
+@utility badge-amber { @apply badge bg-amber-500/15 text-amber-700; }
+
+@utility badge-crimson { @apply badge bg-crimson-500/15 text-crimson-700; }
+
+@utility badge-ocean { @apply badge bg-ocean-500/15 text-ocean-700; }
+
+@utility badge-rust { @apply badge bg-rust-500/15 text-rust-700; }
+
+@utility badge-gray { @apply badge bg-sand-300 text-ocean-700; }
+
+/* Aliases usados por views */
+@utility badge-primary { @apply badge-ocean; }
+
+@utility badge-secondary { @apply badge-gray; }
+
+@utility badge-success { @apply badge-emerald; }
+
+@utility badge-warning { @apply badge-amber; }
+
+@utility badge-error { @apply badge-crimson; }
+
+@utility badge-danger { @apply badge-crimson; }
+
+@utility badge-info { @apply badge bg-blue-500/15 text-blue-700; }
+
+/* Tipos de navio */
+@utility badge-ferry { @apply badge-ocean; }
+
+@utility badge-catamaran { @apply badge bg-cyan-500/15 text-cyan-700; }
+
+@utility badge-lancha { @apply badge-rust; }
+
+@utility badge-cargueiro { @apply badge-gray; }
+
+/* Status badges specific */
+@utility status-pendente { @apply badge-amber; }
+
+@utility status-confirmada { @apply badge-emerald; }
+
+@utility status-cancelada { @apply badge-crimson; }
+
+@utility status-expirada { @apply badge-crimson; }
+
+@utility status-emitida { @apply badge-ocean; }
+
+@utility status-embarcado { @apply badge-emerald; }
+
+@utility status-desembarcado { @apply badge-rust; }
+
+@utility status-no-show { @apply badge-crimson; }
+
+@utility status-registrada { @apply badge-gray; }
+
+@utility status-embarcada { @apply badge-ocean; }
+
+@utility status-desembarcada { @apply badge-rust; }
+
+@utility status-entregue { @apply badge-emerald; }
+
+@utility status-extraviada { @apply badge-crimson; }
+
+/* Form groups */
+@utility form-group {
+    @apply mb-4;
+  }
+
+@utility form-row {
+    @apply grid gap-4;
+  }
+
+@utility form-row-2 { @apply form-row grid-cols-1 sm:grid-cols-2; }
+
+@utility form-row-3 { @apply form-row grid-cols-1 sm:grid-cols-3; }
+
+/* Alerts */
+@utility alert {
+    @apply p-4 rounded-lg border-l-4 mb-4;
+  }
+
+@utility alert-success { @apply alert bg-emerald-500/10 border-emerald-500 text-emerald-800; }
+
+@utility alert-error { @apply alert bg-crimson-500/10 border-crimson-500 text-crimson-800; }
+
+@utility alert-warning { @apply alert bg-amber-500/10 border-amber-500 text-amber-800; }
+
+@utility alert-info { @apply alert bg-ocean-500/10 border-ocean-500 text-ocean-800; }
+
+/* Flash messages */
+@utility flash {
+    @apply fixed top-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg max-w-md animate-slide-in;
+  }
+
+@utility flash-success { @apply flash bg-emerald-600 text-sand-100; }
+
+@utility flash-error { @apply flash bg-crimson-600 text-sand-100; }
+
+@utility flash-warning { @apply flash bg-amber-600 text-sand-100; }
+
+@utility flash-info { @apply flash bg-ocean-600 text-sand-100; }
+
+/* Pagination */
+@utility pagination {
+    @apply flex items-center gap-1;
+  }
+
+@utility pagination-link {
+    @apply px-3 py-2 text-sm font-medium text-ocean-700 bg-sand-100 border border-sand-300 rounded-lg hover:bg-sand-300 transition-colors min-w-[40px] text-center;
+  }
+
+/* Search input */
+@utility search-input {
+    @apply input pl-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M15 15l-5-5m0 0A6 6 0 106 6 6 6 0 0015 15z'/%3e%3c/svg%3e");
+    background-position: left 0.75rem center;
+    background-size: 1.25em 1.25em;
+    background-repeat: no-repeat;
+  }
+
+/* Terminal-specific large touch targets */
+@utility terminal-btn {
+    @apply btn btn-lg w-full justify-start gap-4 text-left;
+  }
+
+@utility terminal-search {
+    @apply input text-lg py-4 min-h-[64px];
+  }
+
+/* QR Code display */
+@utility qr-display {
+    @apply flex flex-col items-center gap-4 p-6 bg-sand-100 border border-sand-300 rounded-xl;
+  }
+
+@utility qr-code {
+    @apply bg-white p-4 rounded-lg shadow-inner;
+  }
+
+@utility animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+@utility animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+@layer utilities {
+.sidebar.collapsed {
+    @apply w-16;
+  }
+
+.sidebar-overlay.visible {
+    @apply block;
+  }
+
+.sidebar.open {
+    transform: translateX(0);
+  }
+
+.main-content.expanded {
     @apply ml-16;
   }
 
-  @media (max-width: 1023.98px) {
+@media (max-width: 1023.98px) {
     .sidebar {
       transform: translateX(-100%);
     }
@@ -109,277 +363,54 @@
     }
   }
 
-  .header {
-    @apply sticky top-0 z-20 bg-sand-100 border-b border-sand-300;
-  }
-
-  /* Navigation */
-  .nav-link {
-    @apply flex items-center gap-3 px-4 py-3 text-sand-100/80 hover:text-sand-100 hover:bg-ocean-700 rounded-lg mx-3 my-1 transition-colors;
-  }
-
-  .nav-link.active {
+.nav-link.active {
     @apply bg-ocean-700 text-sand-100 font-medium;
   }
 
-  .nav-link.collapsed {
+.nav-link.collapsed {
     @apply justify-center px-2;
   }
 
-  .nav-icon {
-    @apply w-5 h-5 flex-shrink-0;
-  }
-
-  .nav-text {
-    @apply hidden;
-  }
-
-  .sidebar:not(.collapsed) .nav-text {
+.sidebar:not(.collapsed) .nav-text {
     @apply block;
   }
 
-  /* Buttons */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed min-h-[48px] min-w-[48px];
-  }
-
-  .btn-primary {
-    @apply btn bg-ocean-700 text-sand-100 hover:bg-ocean-500 focus-visible:ring-ocean-500;
-  }
-
-  .btn-secondary {
-    @apply btn bg-sand-300 text-ocean-900 hover:bg-sand-500 focus-visible:ring-sand-500;
-  }
-
-  .btn-danger {
-    @apply btn bg-crimson-500 text-sand-100 hover:bg-crimson-600 focus-visible:ring-crimson-500;
-  }
-
-  .btn-success {
-    @apply btn bg-emerald-500 text-sand-100 hover:bg-emerald-600 focus-visible:ring-emerald-500;
-  }
-
-  .btn-warning {
-    @apply btn bg-amber-500 text-sand-100 hover:bg-amber-600 focus-visible:ring-amber-500;
-  }
-
-  .btn-ghost {
-    @apply btn bg-transparent text-ocean-700 hover:bg-ocean-500/10 focus-visible:ring-ocean-500;
-  }
-
-  .btn-sm {
-    @apply px-3 py-1.5 text-xs min-h-[40px] min-w-[40px];
-  }
-
-  .btn-lg {
-    @apply px-6 py-3 text-base min-h-[56px] min-w-[56px];
-  }
-
-  /* Inputs */
-  .input {
-    @apply w-full px-3 py-2.5 text-sm text-ocean-900 bg-sand-100 border border-sand-300 rounded-lg placeholder:text-sand-500 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent transition-all duration-150 min-h-[48px];
-  }
-
-  .input-error {
-    @apply border-crimson-500 focus:ring-crimson-500;
-  }
-
-  .label {
-    @apply block text-xs font-medium text-ocean-700 mb-1.5;
-  }
-
-  .select {
-    @apply input appearance-none bg-no-repeat bg-right pr-10;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-    background-position: right 0.75rem center;
-    background-size: 1.5em 1.5em;
-  }
-
-  .textarea {
-    @apply input resize-y min-h-[100px];
-  }
-
-  /* Cards */
-  .card {
-    @apply bg-sand-100 border border-sand-300 rounded-xl overflow-hidden;
-  }
-
-  .card-header {
-    @apply px-5 py-4 border-b border-sand-300 bg-sand-300/50;
-  }
-
-  .card-body {
-    @apply p-5;
-  }
-
-  .card-footer {
-    @apply px-5 py-4 border-t border-sand-300 bg-sand-300/50 flex items-center gap-3;
-  }
-
-  /* Tables */
-  .table-container {
-    @apply overflow-x-auto;
-  }
-
-  .table {
-    @apply w-full text-sm text-left;
-  }
-
-  .table th {
+.table th {
     @apply px-4 py-3 text-xs font-medium text-sand-500 uppercase tracking-wider bg-sand-300/50 border-b border-sand-300;
   }
 
-  .table td {
+.table td {
     @apply px-4 py-3 border-b border-sand-200 text-ocean-900;
   }
 
-  .table tbody tr {
+.table tbody tr {
     @apply hover:bg-sand-300/30 transition-colors;
   }
 
-  .table tbody tr:last-child td {
+.table tbody tr:last-child td {
     @apply border-b-0;
   }
 
-  /* Badges */
-  .badge {
-    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
-  }
-
-  .badge-emerald { @apply badge bg-emerald-500/15 text-emerald-700; }
-  .badge-amber { @apply badge bg-amber-500/15 text-amber-700; }
-  .badge-crimson { @apply badge bg-crimson-500/15 text-crimson-700; }
-  .badge-ocean { @apply badge bg-ocean-500/15 text-ocean-700; }
-  .badge-rust { @apply badge bg-rust-500/15 text-rust-700; }
-  .badge-gray { @apply badge bg-sand-300 text-ocean-700; }
-
-  /* Aliases usados por views */
-  .badge-primary { @apply badge-ocean; }
-  .badge-secondary { @apply badge-gray; }
-  .badge-success { @apply badge-emerald; }
-  .badge-warning { @apply badge-amber; }
-  .badge-error { @apply badge-crimson; }
-  .badge-danger { @apply badge-crimson; }
-  .badge-info { @apply badge bg-blue-500/15 text-blue-700; }
-
-  /* Tipos de navio */
-  .badge-ferry { @apply badge-ocean; }
-  .badge-catamaran { @apply badge bg-cyan-500/15 text-cyan-700; }
-  .badge-lancha { @apply badge-rust; }
-  .badge-cargueiro { @apply badge-gray; }
-
-  /* Status badges specific */
-  .status-pendente { @apply badge-amber; }
-  .status-confirmada { @apply badge-emerald; }
-  .status-cancelada { @apply badge-crimson; }
-  .status-expirada { @apply badge-crimson; }
-  .status-emitida { @apply badge-ocean; }
-  .status-embarcado { @apply badge-emerald; }
-  .status-desembarcado { @apply badge-rust; }
-  .status-no-show { @apply badge-crimson; }
-
-  .status-registrada { @apply badge-gray; }
-  .status-embarcada { @apply badge-ocean; }
-  .status-desembarcada { @apply badge-rust; }
-  .status-entregue { @apply badge-emerald; }
-  .status-extraviada { @apply badge-crimson; }
-
-  /* Form groups */
-  .form-group {
-    @apply mb-4;
-  }
-
-  .form-row {
-    @apply grid gap-4;
-  }
-
-  .form-row-2 { @apply form-row grid-cols-1 sm:grid-cols-2; }
-  .form-row-3 { @apply form-row grid-cols-1 sm:grid-cols-3; }
-
-  /* Alerts */
-  .alert {
-    @apply p-4 rounded-lg border-l-4 mb-4;
-  }
-
-  .alert-success { @apply alert bg-emerald-500/10 border-emerald-500 text-emerald-800; }
-  .alert-error { @apply alert bg-crimson-500/10 border-crimson-500 text-crimson-800; }
-  .alert-warning { @apply alert bg-amber-500/10 border-amber-500 text-amber-800; }
-  .alert-info { @apply alert bg-ocean-500/10 border-ocean-500 text-ocean-800; }
-
-  /* Flash messages */
-  .flash {
-    @apply fixed top-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg max-w-md animate-slide-in;
-  }
-
-  .flash-success { @apply flash bg-emerald-600 text-sand-100; }
-  .flash-error { @apply flash bg-crimson-600 text-sand-100; }
-  .flash-warning { @apply flash bg-amber-600 text-sand-100; }
-  .flash-info { @apply flash bg-ocean-600 text-sand-100; }
-
-  /* Pagination */
-  .pagination {
-    @apply flex items-center gap-1;
-  }
-
-  .pagination-link {
-    @apply px-3 py-2 text-sm font-medium text-ocean-700 bg-sand-100 border border-sand-300 rounded-lg hover:bg-sand-300 transition-colors min-w-[40px] text-center;
-  }
-
-  .pagination-link.active {
+.pagination-link.active {
     @apply bg-ocean-700 text-sand-100 border-ocean-700;
   }
 
-  .pagination-link.disabled {
+.pagination-link.disabled {
     @apply opacity-50 cursor-not-allowed;
   }
 
-  /* Search input */
-  .search-input {
-    @apply input pl-10;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M15 15l-5-5m0 0A6 6 0 106 6 6 6 0 0015 15z'/%3e%3c/svg%3e");
-    background-position: left 0.75rem center;
-    background-size: 1.25em 1.25em;
-    background-repeat: no-repeat;
-  }
-
-  /* Terminal-specific large touch targets */
-  .terminal-btn {
-    @apply btn btn-lg w-full justify-start gap-4 text-left;
-  }
-
-  .terminal-search {
-    @apply input text-lg py-4 min-h-[64px];
-  }
-
-  /* QR Code display */
-  .qr-display {
-    @apply flex flex-col items-center gap-4 p-6 bg-sand-100 border border-sand-300 rounded-xl;
-  }
-
-  .qr-code {
-    @apply bg-white p-4 rounded-lg shadow-inner;
-  }
-
-  /* Animations */
+/* Animations */
   @keyframes slide-in {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .animate-slide-in {
-    animation: slide-in 0.3s ease-out;
-  }
-
-  @keyframes fade-in {
+@keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
 
-  .animate-fade-in {
-    animation: fade-in 0.2s ease-out;
-  }
-
-  /* Reduced motion */
+/* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -388,36 +419,37 @@
     }
   }
 
-  /* Focus visible for keyboard navigation */
+/* Focus visible for keyboard navigation */
   .focus-visible:focus-visible {
     @apply outline-none ring-2 ring-ocean-500 ring-offset-2 ring-offset-sand-100;
   }
 
-  /* Scrollbar */
+/* Scrollbar */
   ::-webkit-scrollbar {
     @apply w-2 h-2;
   }
 
-  ::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
     @apply bg-sand-100;
   }
 
-  ::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb {
     @apply bg-sand-300 rounded-full hover:bg-sand-500;
   }
 }
 
-@layer utilities {
-  .text-balance {
+@utility text-balance {
     text-wrap: balance;
   }
 
-  .scrollbar-hide {
+@utility scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
 
-  .scrollbar-hide::-webkit-scrollbar {
+@layer utilities {
+.scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
 }
+
