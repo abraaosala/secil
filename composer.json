@@ -6,7 +6,7 @@
     "require": {
         "carbonphp/carbon-doctrine-types": "^3.2",
         "dompdf/dompdf": "^3.1",
-        "eftec/bladeone": "^4.9",
+        "eftec/bladeone": "^5.0",
         "filp/whoops": "^2.18",
         "illuminate/cache": "^12.0",
         "illuminate/config": "^12.0",
