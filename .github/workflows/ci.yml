@@ -47,13 +47,35 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict
 
-      - name: Pint ÔÇö check coding style
+      - name: Pint - check coding style
         run: ./vendor/bin/pint --test
 
   test:
     name: Tests (Pest)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: secil
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      APP_ENV: testing
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: secil
+      DB_USERNAME: root
+      DB_PASSWORD: ""
     steps:
       - uses: actions/checkout@v7
 
@@ -63,7 +85,7 @@ jobs:
           php-version: "8.4"
           coverage: xdebug
           tools: composer:v2
-          extensions: dom, mbstring, curl, json, libxml, zip, sqlite3, pdo_sqlite
+          extensions: dom, mbstring, curl, json, libxml, zip, pdo_mysql
 
       - name: Get Composer cache directory
         id: composer-cache
@@ -82,8 +104,16 @@ jobs:
       - name: Prepare environment
         run: |
           cp .env.example .env
+          php -r '$p = getcwd()."/.env"; $e = file_exists($p) ? file_get_contents($p) : ""; foreach (["APP_ENV"=>"testing","APP_DEBUG"=>"false","DB_CONNECTION"=>"mysql","DB_HOST"=>"127.0.0.1","DB_PORT"=>"3306","DB_DATABASE"=>"secil","DB_USERNAME"=>"root","DB_PASSWORD"=>""] as $k=>$v){ $e = preg_match("/^".preg_quote($k,"/")."=.*/m", $e) ? preg_replace("/^".preg_quote($k,"/")."=.*/m", $k."=".$v, $e) : $e.(str_ends_with($e, "\n") || $e==="" ? "" : "\n").$k."=".$v."\n"; } file_put_contents($p, $e);'
           mkdir -p storage/framework/views storage/logs
           chmod -R 777 storage
+
+      - name: Migrate and seed database
+        run: |
+          php -d variables_order=EGPCS console migrate -n
+          php -d variables_order=EGPCS console db:seed -s RolesAndPermissionsSeeder -n
+          php -d variables_order=EGPCS console db:seed -s PortoSeeder -n
+          php -d variables_order=EGPCS console db:seed -s UserSeeder -n
 
       - name: Run Pest
         run: ./vendor/bin/pest --ci --colors=always
@@ -184,8 +214,8 @@ jobs:
 
       - name: NPM audit (high+)
         # Tailwind 3.x transitives (braces/micromatch/chokidar) are unfixable
-        # without a breaking bump to v4 — report but do not block CI.
-        run: npm audit --audit-level=high || echo "::warning::npm audit found vulnerabilities (see log). Tailwind 3.x transitives require v4 bump — tracked separately."
+        # without a breaking bump to v4 - report but do not block CI.
+        run: npm audit --audit-level=high || echo "::warning::npm audit found vulnerabilities (see log). Tailwind 3.x transitives require v4 bump - tracked separately."
 
   ci-success:
     name: CI Success
@@ -201,3 +231,5 @@ jobs:
           if [[ "${{ needs.build.result }}" != "success" ]]; then echo "build failed"; exit 1; fi
           if [[ "${{ needs.audit.result }}" != "success" ]]; then echo "audit failed"; exit 1; fi
           echo "All quality gates passed."
+
+
