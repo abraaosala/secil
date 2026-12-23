@@ -35,7 +35,7 @@
         "fakerphp/faker": "^1.21",
         "laravel/pint": "^1.32",
         "pestphp/pest": "^3.0",
-        "phpstan/phpstan": "^1.12"
+        "phpstan/phpstan": "^2.4"
     },
     "autoload": {
         "psr-4": {
