@@ -10,6 +10,8 @@ if (file_exists(__DIR__.'/.env')) {
     Dotenv::createImmutable(__DIR__)->load();
 }
 
+$env = static fn (string $key, mixed $default = null): mixed => $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key) ?: $default;
+
 return [
     'paths' => [
         'migrations' => __DIR__.'/database/migrations',
@@ -19,12 +21,12 @@ return [
         'default_migration_table' => 'phinxlog',
         'default_environment' => 'development',
         'development' => [
-            'adapter' => $_ENV['DB_CONNECTION'] ?? 'mysql',
-            'host' => $_ENV['DB_HOST'] ?? '127.0.0.1',
-            'name' => $_ENV['DB_DATABASE'] ?? 'database',
-            'user' => $_ENV['DB_USERNAME'] ?? 'root',
-            'pass' => $_ENV['DB_PASSWORD'] ?? '',
-            'port' => (int) ($_ENV['DB_PORT'] ?? 3306),
+            'adapter' => $env('DB_CONNECTION', 'mysql'),
+            'host' => $env('DB_HOST', '127.0.0.1'),
+            'name' => $env('DB_DATABASE', 'database'),
+            'user' => $env('DB_USERNAME', 'root'),
+            'pass' => $env('DB_PASSWORD', ''),
+            'port' => (int) $env('DB_PORT', 3306),
             'charset' => 'utf8mb4',
         ],
     ],
