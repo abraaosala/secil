@@ -18,7 +18,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TerminalController;
 use App\Support\Facades\Route;
 
-Route::middleware('csrf')->group(function () {
+Route::middleware(['security', 'csrf'])->group(function () {
     // Public / Auth routes
     Route::get('/', function () {
         return view('welcome');
