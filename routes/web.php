@@ -2,11 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AlertaOperacionalController;
+use App\Http\Controllers\Admin\AuditoriaCheckinController;
 use App\Http\Controllers\Admin\BagagemController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ManifestoBordoController;
 use App\Http\Controllers\Admin\NavioController;
 use App\Http\Controllers\Admin\PassageiroController;
 use App\Http\Controllers\Admin\PassagemController;
+use App\Http\Controllers\Admin\RelatorioBordoController;
 use App\Http\Controllers\Admin\ReservaController;
 use App\Http\Controllers\Admin\TripulacaoMinimaController;
 use App\Http\Controllers\Admin\ViagemController;
@@ -97,6 +101,26 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('viagens/{id}/edit', [ViagemController::class, 'edit'])->name('viagens.edit');
     Route::post('viagens/{id}', [ViagemController::class, 'update'])->name('viagens.update');
     Route::post('viagens/{id}/delete', [ViagemController::class, 'destroy'])->name('viagens.destroy');
+    Route::get('viagens/{id}/manifesto', [ManifestoBordoController::class, 'show'])->name('viagens.manifesto');
+    Route::get('viagens/{id}/manifesto/dados', [ManifestoBordoController::class, 'dados'])->name('viagens.manifesto.dados');
+    Route::get('viagens/{id}/manifesto/pdf', [ManifestoBordoController::class, 'pdf'])->name('viagens.manifesto.pdf');
+    Route::post('viagens/{id}/manifesto/relatorio', [RelatorioBordoController::class, 'gerar'])->name('viagens.manifesto.relatorio');
+    Route::post('viagens/{id}/manifesto/enviar', [RelatorioBordoController::class, 'enviarViagem'])->name('viagens.manifesto.enviar');
+
+    // Auditoria de check-in/out
+    Route::get('auditoria', [AuditoriaCheckinController::class, 'index'])->name('auditoria.index');
+    Route::get('auditoria/passagem/{id}', [AuditoriaCheckinController::class, 'passagem'])->name('auditoria.passagem');
+
+    // Relatórios de bordo e INAMAR
+    Route::get('relatorios', [RelatorioBordoController::class, 'index'])->name('relatorios.index');
+    Route::post('relatorios/processar', [RelatorioBordoController::class, 'processar'])->name('relatorios.processar');
+    Route::get('relatorios/{id}', [RelatorioBordoController::class, 'show'])->name('relatorios.show');
+    Route::post('relatorios/{id}/enviar', [RelatorioBordoController::class, 'enviar'])->name('relatorios.enviar');
+    Route::post('relatorios/{id}/resposta', [RelatorioBordoController::class, 'resposta'])->name('relatorios.resposta');
+
+    // Alertas operacionais
+    Route::get('alertas', [AlertaOperacionalController::class, 'index'])->name('alertas.index');
+    Route::post('alertas/{id}/resolver', [AlertaOperacionalController::class, 'resolver'])->name('alertas.resolver');
 
     // Viagem Status Transitions
     Route::post('viagens/{id}/abrir-checkin', [ViagemController::class, 'abrirCheckin'])->name('viagens.abrir-checkin');

@@ -17,33 +17,35 @@
 
     @stack('head')
 </head>
-<body class="layout" x-data="{ sidebarOpen: false, sidebarCollapsed: false }">
+<body
+    class="layout"
+    x-data="{
+        sidebarOpen: false,
+        sidebarCollapsed: false,
+        toggleSidebar() {
+            if (window.innerWidth >= 1024) {
+                this.sidebarCollapsed = !this.sidebarCollapsed;
+                this.sidebarOpen = false;
+            } else {
+                this.sidebarOpen = false;
+            }
+        }
+    }"
+    @keydown.escape.window="sidebarOpen = false"
+    @resize.window="if (window.innerWidth >= 1024) sidebarOpen = false"
+>
     <!-- Sidebar Overlay (mobile) -->
     <div
         class="sidebar-overlay"
         :class="{ visible: sidebarOpen }"
         @click="sidebarOpen = false"
-        x-show="sidebarOpen"
-        x-transition:enter="transition-opacity duration-200"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition-opacity duration-200"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
         aria-hidden="true"
     ></div>
 
     <!-- Sidebar -->
     <aside
         class="sidebar flex flex-col"
-        :class="{ collapsed: sidebarCollapsed }"
-        x-show="!sidebarCollapsed || sidebarOpen"
-        x-transition:enter="transition-transform duration-200 ease-out"
-        x-transition:enter-start="-translate-x-full"
-        x-transition:enter-end="translate-x-0"
-        x-transition:leave="transition-transform duration-200 ease-in"
-        x-transition:leave-start="translate-x-0"
-        x-transition:leave-end="-translate-x-full"
+        :class="{ collapsed: sidebarCollapsed, open: sidebarOpen }"
         role="navigation"
         aria-label="Navegação principal"
     >
@@ -57,9 +59,9 @@
                 <span class="nav-text font-semibold text-lg">Secil Marítima</span>
             </a>
             <button
-                @click="sidebarCollapsed = !sidebarCollapsed"
+                @click="toggleSidebar()"
                 class="p-2 rounded-lg text-sand-100/60 hover:text-sand-100 hover:bg-ocean-700 transition-colors min-h-[48px] min-w-[48px]"
-                :aria-label="sidebarCollapsed ? 'Expandir menu' : 'Colapsar menu'"
+                :aria-label="sidebarCollapsed ? 'Expandir menu' : 'Fechar/Colapsar menu'"
                 :aria-expanded="!sidebarCollapsed"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,7 +112,7 @@
                        :class="{ collapsed: sidebarCollapsed }"
                        @click="sidebarOpen = false">
                         <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 110 4v3a1 1 0 01-1 1H3m10-7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-6 3a1 1 0 011-1h2a1 1 0 110 2H10a1 1 0 01-1-1zM3 21h18" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 010 4v3a1 1 0 01-1 1H3m10-7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-6 3a1 1 0 011-1h2a1 1 0 110 2H10a1 1 0 01-1-1zM3 21h18" />
                         </svg>
                         <span class="nav-text">Passagens</span>
                     </a>
@@ -162,6 +164,40 @@
                 </li>
 
                 <li class="pt-4 mt-4 border-t border-ocean-700">
+                    <a href="{{ url('/admin/relatorios') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span class="nav-text">Relatórios INAMAR</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/auditoria') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                        <span class="nav-text">Auditoria</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/admin/alertas') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                        <span class="nav-text">Alertas Operacionais</span>
+                    </a>
+                </li>
+
+                <li class="pt-4 mt-4 border-t border-ocean-700">
                     <a href="{{ url('/terminal') }}"
                        class="nav-link"
                        :class="{ collapsed: sidebarCollapsed }"
@@ -199,10 +235,10 @@
             <div class="flex items-center justify-between h-16 px-4 sm:px-6">
                 <div class="flex items-center gap-4">
                     <button
-                        @click="sidebarOpen = true"
+                        @click="sidebarOpen = !sidebarOpen"
                         class="lg:hidden p-2 rounded-lg text-ocean-700 hover:bg-sand-300 transition-colors min-h-[48px] min-w-[48px]"
-                        aria-label="Abrir menu"
-                        aria-expanded="false"
+                        aria-label="Abrir ou fechar menu"
+                        :aria-expanded="sidebarOpen"
                     >
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -228,7 +264,7 @@
                             @click="open = !open"
                             class="flex items-center gap-2 p-2 rounded-lg hover:bg-sand-300 transition-colors min-h-[48px] min-w-[48px]"
                             aria-label="Menu do usuário"
-                            aria-expanded="false"
+                            :aria-expanded="open"
                             aria-haspopup="true"
                         >
                             <div class="w-8 h-8 rounded-full bg-ocean-700 flex items-center justify-center">
@@ -244,6 +280,7 @@
 
                         <div
                             x-show="open"
+                            x-cloak
                             x-transition:enter="transition ease-out duration-100"
                             x-transition:enter-start="transform opacity-0 scale-95"
                             x-transition:enter-end="transform opacity-100 scale-100"
@@ -251,6 +288,7 @@
                             x-transition:leave-start="transform opacity-100 scale-100"
                             x-transition:leave-end="transform opacity-0 scale-95"
                             @click.outside="open = false"
+                            @keydown.escape.window="open = false"
                             class="absolute right-0 mt-2 w-48 bg-sand-100 border border-sand-300 rounded-lg shadow-lg py-1 z-50"
                             role="menu"
                         >

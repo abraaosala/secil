@@ -39,6 +39,7 @@
                                 <button type="submit" class="btn btn-danger btn-sm">No-show</button>
                 </form>
             @endif
+            <a href="{{ url('/admin/auditoria/passagem/' . $passagem->id) }}" class="btn btn-ghost btn-sm">Histórico / Auditoria</a>
         </div>
     </div>
 

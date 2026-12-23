@@ -46,10 +46,10 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "@php -r \"copy('vendor/sala/console/bin/console', 'console'); chmod('console', 0755);\""
+            "@php -r \"copy('console.dist', 'console'); chmod('console', 0755);\""
         ],
         "post-update-cmd": [
-            "@php -r \"copy('vendor/sala/console/bin/console', 'console'); chmod('console', 0755);\""
+            "@php -r \"copy('console.dist', 'console'); chmod('console', 0755);\""
         ]
     },
     "authors": [
