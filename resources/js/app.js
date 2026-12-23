@@ -1,8 +1,10 @@
 // Secil Marítima - Main JavaScript Entry Point
+import Alpine from 'alpinejs';
 import '../css/app.css';
 
-// Alpine.js is loaded globally via CDN in layout
-// This file is bundled by Vite for any custom JS
+// Alpine.js is bundled with Vite and used by all interactive views
+window.Alpine = Alpine;
+Alpine.start();
 
 // Initialize any global utilities
 document.addEventListener('DOMContentLoaded', () => {

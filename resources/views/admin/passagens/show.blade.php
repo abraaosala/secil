@@ -28,6 +28,7 @@
             @endif
             @if ($passagem->estaEmbarcada())
                 <form method="POST" action="{{ url('/admin/passagens/' . $passagem->id . '/checkout') }}" class="inline">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-warning">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
                         Check-out
@@ -36,9 +37,11 @@
             @endif
             @if ($passagem->status === 'emitida' || $passagem->status === 'confirmada')
                 <form method="POST" action="{{ url('/admin/passagens/' . $passagem->id . '/no-show') }}" onsubmit="return confirm('Marcar como no-show?');" class="inline">
+                    {!! csrf_field() !!}
                                 <button type="submit" class="btn btn-danger btn-sm">No-show</button>
                 </form>
             @endif
+            <a href="{{ url('/admin/auditoria/passagem/' . $passagem->id) }}" class="btn btn-ghost btn-sm">Histórico / Auditoria</a>
         </div>
     </div>
 
@@ -163,14 +166,17 @@
                                     <div class="flex items-center gap-2 flex-wrap">
                                         @if ($bag['status'] === 'registrada')
                                             <form method="POST" action="{{ url('/admin/bagagens/' . $bag['id'] . '/embarcar') }}">
+                                                {!! csrf_field() !!}
                                                                                         <button type="submit" class="btn btn-primary btn-sm">Embarcar</button>
                                             </form>
                                         @elseif ($bag['status'] === 'embarcada')
                                             <form method="POST" action="{{ url('/admin/bagagens/' . $bag['id'] . '/desembarcar') }}">
+                                                {!! csrf_field() !!}
                                                                                         <button type="submit" class="btn btn-warning btn-sm">Desembarcar</button>
                                             </form>
                                         @elseif ($bag['status'] === 'desembarcada')
                                             <form method="POST" action="{{ url('/admin/bagagens/' . $bag['id'] . '/entregar') }}">
+                                                {!! csrf_field() !!}
                                                                                         <button type="submit" class="btn btn-success btn-sm">Entregar</button>
                                             </form>
                                         @endif
@@ -202,6 +208,7 @@
 
                     @if ($passagem->estaEmbarcada())
                         <form method="POST" action="{{ url('/admin/passagens/' . $passagem->id . '/checkout') }}" class="w-full">
+                            {!! csrf_field() !!}
                                                 <button type="submit" class="btn btn-warning w-full justify-center">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
                                 Check-out (Desembarque)
@@ -213,6 +220,7 @@
 
                     @if ($passagem->status === 'emitida' || $passagem->status === 'confirmada')
                         <form method="POST" action="{{ url('/admin/passagens/' . $passagem->id . '/no-show') }}" onsubmit="return confirm('Marcar como no-show?');" class="w-full">
+                            {!! csrf_field() !!}
                                                 <button type="submit" class="btn btn-danger w-full justify-center">Marcar No-show</button>
                         </form>
                     @endif

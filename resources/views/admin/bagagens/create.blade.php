@@ -16,6 +16,7 @@
     </div>
 
     <form method="POST" action="{{ url('/admin/bagagens') }}" class="card">
+        {!! csrf_field() !!}
         <div class="card-body space-y-6">
             <fieldset>
                 <legend class="text-sm font-medium text-ocean-900 mb-4">Dados da Bagagem</legend>

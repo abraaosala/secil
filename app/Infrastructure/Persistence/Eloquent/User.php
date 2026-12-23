@@ -14,6 +14,8 @@ final class User extends Model
 
     protected $table = 'user';
 
+    public $guard_name = 'web';
+
     protected $fillable = [
         'name',
         'email',

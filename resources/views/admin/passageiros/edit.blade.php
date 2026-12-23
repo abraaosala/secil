@@ -16,6 +16,7 @@
     </div>
 
     <form method="POST" action="{{ url('/admin/passageiros/' . $passageiro->id) }}" class="card">
+        {!! csrf_field() !!}
         <div class="card-body space-y-6">
             <!-- Dados Pessoais -->
             <fieldset>
@@ -127,6 +128,7 @@
                                 <div class="flex items-center gap-2 flex-wrap">
                                     @if (!($doc['verificado'] ?? false))
                                         <form method="POST" action="{{ url('/admin/passageiros/' . $passageiro->id . '/documentos/' . $doc['id'] . '/verificar') }}">
+                                            {!! csrf_field() !!}
                                                                                 <button type="submit" class="btn btn-success btn-sm">
                                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
                                                 Verificar

@@ -3,15 +3,36 @@
 declare(strict_types=1);
 
 use App\Application\Services\FlashService;
+use App\Core\Security\CsrfTokenManager;
 use App\Core\Session\Session;
 use App\Core\View\BladeFactory;
 use App\Domain\Auth\Entities\User;
+use App\Domain\Auth\Services\AuthorizationService;
 use App\Domain\Auth\Services\AuthService;
 use App\Http\RedirectResponse;
 use Carbon\CarbonImmutable;
 use eftec\bladeone\BladeOne;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+
+if (! function_exists('app')) {
+    /**
+     * Resolve a partir do container manual (compatibilidade com pacotes Illuminate/Spatie).
+     *
+     * @param  class-string|string|null  $abstract
+     * @param  array<string, mixed>  $parameters
+     */
+    function app(?string $abstract = null, array $parameters = []): mixed
+    {
+        global $container;
+
+        if ($abstract === null) {
+            return $container;
+        }
+
+        return $container->make($abstract, $parameters);
+    }
+}
 
 if (! function_exists('env')) {
     /**
@@ -235,16 +256,7 @@ if (! function_exists('auth_user')) {
             return null;
         }
 
-        static $cachedId = null;
-        static $cachedUser = null;
-        if ($cachedId === (string) $id) {
-            return $cachedUser;
-        }
-
-        $cachedId = (string) $id;
-        $cachedUser = $container->make(AuthService::class)->findById((string) $id);
-
-        return $cachedUser;
+        return $container->make(AuthService::class)->findById((string) $id);
     }
 }
 
@@ -252,5 +264,46 @@ if (! function_exists('auth_check')) {
     function auth_check(): bool
     {
         return session()->has('user_id');
+    }
+}
+
+if (! function_exists('csrf')) {
+    function csrf(): CsrfTokenManager
+    {
+        global $container;
+
+        return $container->make(CsrfTokenManager::class);
+    }
+}
+
+if (! function_exists('csrf_token')) {
+    function csrf_token(): string
+    {
+        return csrf()->token();
+    }
+}
+
+if (! function_exists('csrf_field')) {
+    function csrf_field(): string
+    {
+        return csrf()->field();
+    }
+}
+
+if (! function_exists('can_permission')) {
+    function can_permission(string $permission): bool
+    {
+        global $container;
+
+        return $container->make(AuthorizationService::class)->hasPermission(auth_user(), $permission);
+    }
+}
+
+if (! function_exists('can_role')) {
+    function can_role(string $role): bool
+    {
+        global $container;
+
+        return $container->make(AuthorizationService::class)->hasRole(auth_user(), $role);
     }
 }

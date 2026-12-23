@@ -43,6 +43,7 @@
             </a>
 
             <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/delete') }}" class="inline">
+                {!! csrf_field() !!}
                 <button type="submit" class="btn btn-error" onclick="return confirm('Tem certeza que deseja cancelar esta viagem?')">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -154,9 +155,15 @@
                     </svg>
                     Gerenciar Tripulação
                 </a>
+                <a href="{{ url('/admin/viagens/' . $viagem->id . '/manifesto') }}" class="btn btn-primary w-full justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Manifesto / Lista de Bordo
+                </a>
                 <a href="{{ url('/admin/passagens?viagem_id='.$viagem->id) }}" class="btn btn-secondary w-full justify-center">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 110 4v3a1 1 0 01-1 1H3m10-7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-6 3a1 1 0 011-1h2a1 1 0 110 2H10a1 1 0 01-1-1zM3 21h18" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 010 4v3a1 1 0 01-1 1H3m10-7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-6 3a1 1 0 011-1h2a1 1 0 110 2H10a1 1 0 01-1-1zM3 21h18" />
                     </svg>
                     Ver Passagens
                 </a>
@@ -180,32 +187,39 @@
             <div class="flex flex-wrap gap-2">
                 @if ($viagem->status === 'programada')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/abrir-checkin') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Abrir check-in para esta viagem?')">Abrir Check-in</button>
                     </form>
                 @elseif ($viagem->status === 'checkin_aberto')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/iniciar-embarque') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Iniciar embarque?')">Iniciar Embarque</button>
                     </form>
                 @elseif ($viagem->status === 'embarcando')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/partir') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Confirmar partida da viagem?')">Partir</button>
                     </form>
                 @elseif ($viagem->status === 'partida')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/em-transito') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary">Em Trânsito</button>
                     </form>
                 @elseif ($viagem->status === 'em_transito')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/chegar') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-primary" onclick="return confirm('Registrar chegada?')">Chegar</button>
                     </form>
                 @elseif ($viagem->status === 'chegada')
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/concluir') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-success">Concluir</button>
                     </form>
                 @endif
 
                 @if (in_array($viagem->status, ['programada', 'checkin_aberto', 'embarcando', 'partida', 'em_transito']))
                     <form method="POST" action="{{ url('/admin/viagens/'.$viagem->id.'/cancelar') }}" class="inline">
+                        {!! csrf_field() !!}
                         <button type="submit" class="btn btn-error" onclick="return confirm('Tem certeza que deseja cancelar esta viagem?')">Cancelar</button>
                     </form>
                 @endif

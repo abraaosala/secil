@@ -26,6 +26,7 @@ uses()->beforeEach(function (): void {
     }
 
     $app = require __DIR__.'/../bootstrap/app.php';
+    $GLOBALS['container'] = $app;
     $this->app = $app;
 })->in('Unit/Domain', 'Feature');
 

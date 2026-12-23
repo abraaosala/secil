@@ -1,0 +1,1513 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:orderBy\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Auth/Repositories/EloquentUserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$codigo\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domain/Checkin/Jobs/ProcessarRelatoriosBordoJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Jobs/ProcessarRelatoriosBordoJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$mensagem\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$passagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$relatorio_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$resolvida_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$resolvida_por\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$severidade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:\$viagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Parameter \#1 \$model of method App\\Domain\\Checkin\\Repositories\\EloquentAlertaOperacionalRepository\:\:toEntity\(\) expects App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AlertaOperacional, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAlertaOperacionalRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$acao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$documento_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$ip\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$metadata_json\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$motivo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$ocorrido_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$operador\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$origem\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$passagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$status_anterior\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$status_novo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$terminal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$usuario_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:\$viagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Parameter \#1 \$model of method App\\Domain\\Checkin\\Repositories\\EloquentAuditoriaCheckinRepository\:\:toEntity\(\) expects App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\AuditoriaCheckin, stdClass given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Checkin/Repositories/EloquentAuditoriaCheckinRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$assinatura_sha256\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$codigo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$enviado_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$erro_envio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$gerado_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$gerado_por\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$hash_sha256\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$payload_json\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$protocolo_inamar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$resposta_inamar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$versao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:\$viagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo\:\:findOrFail\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Parameter \#1 \$model of method App\\Domain\\Checkin\\Repositories\\EloquentRelatorioBordoRepository\:\:toEntity\(\) expects App\\Infrastructure\\Persistence\\Eloquent\\Checkin\\RelatorioBordo, stdClass given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Checkin/Repositories/EloquentRelatorioBordoRepository.php
+
+		-
+			message: '#^Call to function is_array\(\) with list\<string\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Domain/Checkin/Services/InamarSubmissionService.php
+
+		-
+			message: '#^Variable \$http_response_header in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: app/Domain/Checkin/Services/InamarSubmissionService.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Porto\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nome" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 3
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nome_completo" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>numero" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>tipo" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Checkin/Services/ManifestoBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>operador" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Checkin/Services/RelatorioBordoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>versao" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Domain/Checkin/Services/RelatorioBordoService.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$ano_construcao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$bandeira\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$calado_m\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$capacidade_passageiros\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$capacidade_tripulacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$comprimento_m\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$imo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$largura_m\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$observacoes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:count\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Navio\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 4
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Navios/Repositories/EloquentNavioRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\Bagagem\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/Bagagem.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\DocumentoPax\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/DocumentoPax.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$tipo \(string\) of method App\\Domain\\Passageiros\\Entities\\DocumentoPax\:\:__construct\(\) is incompatible with type App\\Domain\\Shared\\ValueObjects\\TipoDocumentoAngola\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: app/Domain/Passageiros/Entities/DocumentoPax.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\NecessidadeEspecial\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/NecessidadeEspecial.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\Passageiro\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/Passageiro.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\Passagem\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/Passagem.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Passageiros\\Entities\\Reserva\:\:creating\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Entities/Reserva.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$dimensoes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$etiqueta_rfid\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$passagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$peso_kg\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Bagagem\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 4
+			path: app/Domain/Passageiros/Repositories/EloquentBagagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$arquivo_path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$data_emissao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$data_validade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$numero\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$orgao_emissor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$passageiro_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:\$verificado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\DocumentoPax\:\:whereNotNull\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentDocumentoPaxRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$assistencia_necessaria\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$descricao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$passageiro_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\NecessidadeEspecial\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 4
+			path: app/Domain/Passageiros/Repositories/EloquentNecessidadeEspecialRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$data_nascimento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$nacionalidade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$necessidades_especiais_json\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$nome_completo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$telefone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:count\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passageiro\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Domain/Passageiros/Repositories/EloquentPassageiroRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$assento_camarote\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$classe\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$documento_usado_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$partida_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$passageiro_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$qr_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$reserva_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$tarifa_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Passagem\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 8
+			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$codigo_reserva\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$data_reserva\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$expira_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$forma_pagamento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$partida_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$passageiro_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$valor_total_centavos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 5
+			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
+
+		-
+			message: '#^Offset ''cancelada''\|''confirmada''\|''desembarcado''\|''embarcado''\|''emitida''\|''no_show'' on array\{confirmada\: 0, emitida\: 1, embarcado\: 2, desembarcado\: 3, no_show\: 4, cancelada\: 5\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: app/Domain/Passageiros/Services/CheckinPassageiroService.php
+
+		-
+			message: '#^Argument of an invalid type Illuminate\\Contracts\\Pagination\\LengthAwarePaginator supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Domain/Passageiros/Services/ReservaService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Infrastructure\\Persistence\\Eloquent\\Porto\>\:\:ativos\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domain/Portos/Repositories/EloquentPortoRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Porto\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Portos/Repositories/EloquentPortoRepository.php
+
+		-
+			message: '#^Method App\\Domain\\Portos\\Repositories\\EloquentPortoRepository\:\:all\(\) should return Illuminate\\Database\\Eloquent\\Collection but returns Illuminate\\Support\\Collection\<int, stdClass\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Portos/Repositories/EloquentPortoRepository.php
+
+		-
+			message: '#^Method App\\Domain\\Portos\\Repositories\\EloquentPortoRepository\:\:search\(\) should return Illuminate\\Database\\Eloquent\\Collection but returns Illuminate\\Support\\Collection\<int, stdClass\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Portos/Repositories/EloquentPortoRepository.php
+
+		-
+			message: '#^Trait App\\Domain\\Shared\\Traits\\HasTimestamps is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Domain/Shared/Traits/HasTimestamps.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$cargo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$navio_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$obrigatorio_inamar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$quantidade_minima\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$cargo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$documento_numero\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$documento_tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$documento_validade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$navio_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$nome_completo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$numero_registro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$validado_em\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$validado_inamar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$validado_por\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:\$viagem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\RequisitoTripulacaoMinima\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\TripulacaoEmbarcada\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 3
+			path: app/Domain/TripulacaoMinima/Repositories/EloquentTripulacaoMinimaRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$codigo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$data_chegada_prevista\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$data_chegada_real\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$data_partida\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$navio_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$observacoes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$porto_destino_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$porto_origem_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$tarifa_economica_centavos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$tarifa_executiva_centavos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:count\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:create\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:find\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Call to an undefined static method App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem\:\:where\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Parameter \#1 \$model of method App\\Domain\\Viagens\\Repositories\\EloquentViagemRepository\:\:toEntity\(\) expects App\\Infrastructure\\Persistence\\Eloquent\\Navios\\Viagem, stdClass given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Domain/Viagens/Repositories/EloquentViagemRepository.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\BagagemController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/BagagemController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nome_completo" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Admin/ManifestoBordoController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\NavioController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/NavioController.php
+
+		-
+			message: '#^Call to an undefined static method App\\Domain\\Shared\\ValueObjects\\TipoDocumentoAngola\:\:tryFrom\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
+			message: '#^Instantiated class App\\Http\\Controllers\\Admin\\RuntimeException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\PassageiroController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
+			message: '#^Throwing object of an unknown class App\\Http\\Controllers\\Admin\\RuntimeException\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/PassageiroController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\PassagemController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/PassagemController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\ReservaController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/ReservaController.php
+
+		-
+			message: '#^Parameter \#1 \$id of method App\\Domain\\Portos\\Repositories\\PortoRepositoryInterface\:\:findById\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/Admin/ViagemController.php
+
+		-
+			message: '#^Property App\\Http\\Controllers\\Admin\\ViagemController\:\:\$repo is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: app/Http/Controllers/Admin/ViagemController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nacionalidade" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/TerminalController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nomeCompleto" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/TerminalController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Routing\\Route\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Middleware/AuthorizeMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$app of class Illuminate\\Cache\\CacheManager constructor expects Illuminate\\Contracts\\Foundation\\Application, Illuminate\\Container\\Container given\.$#'
+			identifier: argument.type
+			count: 1
+			path: bootstrap/app.php
+
+		-
+			message: '#^Parameter \#1 \$app of class Illuminate\\Queue\\QueueServiceProvider constructor expects Illuminate\\Contracts\\Foundation\\Application, Illuminate\\Container\\Container given\.$#'
+			identifier: argument.type
+			count: 1
+			path: bootstrap/app.php
+
+		-
+			message: '#^Parameter \#1 \$app of class Spatie\\Permission\\PermissionServiceProvider constructor expects Illuminate\\Contracts\\Foundation\\Application, Illuminate\\Container\\Container given\.$#'
+			identifier: argument.type
+			count: 1
+			path: bootstrap/app.php

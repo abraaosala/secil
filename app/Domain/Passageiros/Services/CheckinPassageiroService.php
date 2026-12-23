@@ -4,24 +4,36 @@ declare(strict_types=1);
 
 namespace App\Domain\Passageiros\Services;
 
+use App\Domain\Checkin\Repositories\AuditoriaCheckinRepositoryInterface;
+use App\Domain\Checkin\Services\AuditoriaCheckinService;
+use App\Domain\Checkin\ValueObjects\CheckinContexto;
 use App\Domain\Passageiros\Entities\Bagagem;
+use App\Domain\Passageiros\Entities\DocumentoPax;
 use App\Domain\Passageiros\Entities\Passagem;
 use App\Domain\Passageiros\Repositories\BagagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\DocumentoPaxRepositoryInterface;
 use App\Domain\Passageiros\Repositories\PassagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\ReservaRepositoryInterface;
 use App\Domain\Shared\DomainException;
+use App\Domain\Shared\Enums\AcaoAuditoria;
 use App\Domain\Shared\Enums\StatusPassagem;
 use Carbon\CarbonImmutable;
 
 final class CheckinPassageiroService
 {
+    private readonly ?AuditoriaCheckinService $auditoriaService;
+
     public function __construct(
         private readonly PassagemRepositoryInterface $passagemRepo,
         private readonly DocumentoPaxRepositoryInterface $documentoRepo,
         private readonly BagagemRepositoryInterface $bagagemRepo,
         private readonly ReservaRepositoryInterface $reservaRepo,
-    ) {}
+        ?AuditoriaCheckinRepositoryInterface $auditoriaRepo = null,
+    ) {
+        $this->auditoriaService = $auditoriaRepo !== null
+            ? new AuditoriaCheckinService($auditoriaRepo)
+            : null;
+    }
 
     /**
      * Busca passagem por QR code, codigo de reserva, documento (BI/passaporte/NIF) ou ID.
@@ -104,6 +116,41 @@ final class CheckinPassageiroService
         string $passagemId,
         string $documentoId,
         array $bagagensData = [], // [{tipo, peso_kg, dimensoes, etiqueta_rfid}, ...]
+        ?CheckinContexto $contexto = null,
+    ): array {
+        $contexto ??= new CheckinContexto(origem: 'sistema', terminal: 'SISTEMA', operador: 'Sistema');
+        $passagemInicial = $this->passagemRepo->findById($passagemId);
+        $statusAnterior = $passagemInicial?->status->value;
+        $viagemId = $passagemInicial?->partidaId;
+
+        try {
+            return $this->executarCheckinInterno($passagemId, $documentoId, $bagagensData, $contexto, $statusAnterior, $viagemId);
+        } catch (DomainException $e) {
+            $this->registrarAuditoria(
+                passagemId: $passagemId,
+                viagemId: $viagemId,
+                acao: AcaoAuditoria::FALHA_CHECKIN,
+                contexto: $contexto,
+                statusAnterior: $statusAnterior,
+                documentoId: $documentoId,
+                motivo: $e->getMessage(),
+            );
+
+            throw $e;
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $bagagensData
+     * @return array{passagem: ?Passagem, documento: DocumentoPax, bagagens: array<int, Bagagem>}
+     */
+    private function executarCheckinInterno(
+        string $passagemId,
+        string $documentoId,
+        array $bagagensData,
+        CheckinContexto $contexto,
+        ?string $statusAnterior,
+        ?string $viagemId,
     ): array {
         // 1. Validar passagem
         $passagem = $this->passagemRepo->findById($passagemId);
@@ -182,8 +229,28 @@ final class CheckinPassageiroService
             }
         }
 
+        $passagemAtualizada = $this->passagemRepo->findById($passagemId);
+        $pesoBagagens = 0.0;
+        foreach ($bagagensProcessadas as $bagagem) {
+            $pesoBagagens += $bagagem->pesoKg;
+        }
+
+        $this->registrarAuditoria(
+            passagemId: $passagemId,
+            viagemId: $viagemId,
+            acao: AcaoAuditoria::CHECKIN,
+            contexto: $contexto->comMotivo('Check-in confirmado com validação de documento'),
+            statusAnterior: $statusAnterior,
+            statusNovo: StatusPassagem::EMBARCADO->value,
+            documentoId: $documentoId,
+            metadata: [
+                'bagagens' => count($bagagensProcessadas),
+                'peso_bagagens_kg' => round($pesoBagagens, 2),
+            ],
+        );
+
         return [
-            'passagem' => $this->passagemRepo->findById($passagemId),
+            'passagem' => $passagemAtualizada,
             'documento' => $documento,
             'bagagens' => $bagagensProcessadas,
         ];
@@ -192,13 +259,49 @@ final class CheckinPassageiroService
     /**
      * Executa check-out (desembarque)
      */
-    public function executarCheckout(string $passagemId): Passagem
+    public function executarCheckout(string $passagemId, ?CheckinContexto $contexto = null): Passagem
     {
+        $contexto ??= new CheckinContexto(origem: 'sistema', terminal: 'SISTEMA', operador: 'Sistema');
         $passagem = $this->passagemRepo->findById($passagemId);
+        $viagemId = $passagem?->partidaId;
+        $statusAnterior = $passagem?->status->value;
 
         if (! $passagem) {
+            $this->registrarAuditoria(
+                passagemId: $passagemId,
+                viagemId: null,
+                acao: AcaoAuditoria::FALHA_CHECKOUT,
+                contexto: $contexto,
+                motivo: "Passagem {$passagemId} não encontrada",
+            );
+
             throw new DomainException("Passagem {$passagemId} não encontrada");
         }
+
+        try {
+            return $this->executarCheckoutInterno($passagem, $contexto, $statusAnterior, $viagemId);
+        } catch (DomainException $e) {
+            $this->registrarAuditoria(
+                passagemId: $passagemId,
+                viagemId: $viagemId,
+                acao: AcaoAuditoria::FALHA_CHECKOUT,
+                contexto: $contexto,
+                statusAnterior: $statusAnterior,
+                documentoId: $passagem->documentoUsadoId,
+                motivo: $e->getMessage(),
+            );
+
+            throw $e;
+        }
+    }
+
+    private function executarCheckoutInterno(
+        Passagem $passagem,
+        CheckinContexto $contexto,
+        ?string $statusAnterior,
+        ?string $viagemId,
+    ): Passagem {
+        $passagemId = (string) $passagem->id;
 
         if (! $passagem->estaEmbarcada()) {
             throw new DomainException('Apenas passageiros embarcados podem fazer check-out');
@@ -234,7 +337,46 @@ final class CheckinPassageiroService
             }
         }
 
-        return $this->passagemRepo->findById($passagemId) ?? $desembarcada;
+        $passagemFinal = $this->passagemRepo->findById($passagemId) ?? $desembarcada;
+
+        $this->registrarAuditoria(
+            passagemId: $passagemId,
+            viagemId: $viagemId,
+            acao: AcaoAuditoria::CHECKOUT,
+            contexto: $contexto->comMotivo('Check-out / desembarque confirmado'),
+            statusAnterior: $statusAnterior,
+            statusNovo: StatusPassagem::DESEMBARCADO->value,
+            documentoId: $passagem->documentoUsadoId,
+        );
+
+        return $passagemFinal;
+    }
+
+    /**
+     * @param  array<string, mixed>  $metadata
+     */
+    private function registrarAuditoria(
+        string $passagemId,
+        ?string $viagemId,
+        AcaoAuditoria $acao,
+        CheckinContexto $contexto,
+        ?string $statusAnterior = null,
+        ?string $statusNovo = null,
+        ?string $documentoId = null,
+        ?string $motivo = null,
+        array $metadata = [],
+    ): void {
+        $this->auditoriaService?->registrar(
+            passagemId: $passagemId,
+            acao: $acao,
+            contexto: $contexto,
+            viagemId: $viagemId,
+            statusAnterior: $statusAnterior,
+            statusNovo: $statusNovo,
+            documentoId: $documentoId,
+            motivo: $motivo,
+            metadata: $metadata,
+        );
     }
 
     /**

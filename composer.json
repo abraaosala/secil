@@ -4,11 +4,11 @@
     "type": "project",
     "license": "proprietary",
     "require": {
-        "php": "^8.4",
         "carbonphp/carbon-doctrine-types": "^3.2",
         "dompdf/dompdf": "^3.1",
-        "eftec/bladeone": "^4.9",
+        "eftec/bladeone": "^5.0",
         "filp/whoops": "^2.18",
+        "illuminate/cache": "^12.0",
         "illuminate/config": "^12.0",
         "illuminate/container": "^12.0",
         "illuminate/database": "^12.0",
@@ -20,13 +20,14 @@
         "illuminate/routing": "^12.0",
         "illuminate/validation": "^12.0",
         "illuminate/view": "^12.0",
-        "intervention/image": "^3.0",
+        "intervention/image": "^4.4",
         "nyholm/psr7": "^1.8",
+        "php": "^8.4",
         "sala/console": "^1.0",
-        "spatie/laravel-permission": "^6.0",
+        "spatie/laravel-permission": "^8.6",
         "symfony/config": "^8.1",
         "symfony/filesystem": "^8.1",
-        "symfony/psr-http-message-bridge": "^7.4",
+        "symfony/psr-http-message-bridge": "^8.2",
         "symfony/var-dumper": "^7.4",
         "vlucas/phpdotenv": "^5.6"
     },
@@ -34,7 +35,7 @@
         "fakerphp/faker": "^1.21",
         "laravel/pint": "^1.32",
         "pestphp/pest": "^3.0",
-        "phpstan/phpstan": "^1.12"
+        "phpstan/phpstan": "^2.4"
     },
     "autoload": {
         "psr-4": {
@@ -46,10 +47,10 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "@php -r \"copy('vendor/sala/console/bin/console', 'console'); chmod('console', 0755);\""
+            "@php -r \"copy('console.dist', 'console'); chmod('console', 0755);\""
         ],
         "post-update-cmd": [
-            "@php -r \"copy('vendor/sala/console/bin/console', 'console'); chmod('console', 0755);\""
+            "@php -r \"copy('console.dist', 'console'); chmod('console', 0755);\""
         ]
     },
     "authors": [

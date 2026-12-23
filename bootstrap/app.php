@@ -3,10 +3,24 @@
 declare(strict_types=1);
 
 use App\Application\Services\FlashService;
+use App\Core\Security\CsrfTokenManager;
 use App\Core\Session\Session;
 use App\Domain\Auth\Repositories\EloquentUserRepository;
 use App\Domain\Auth\Repositories\UserRepositoryInterface;
+use App\Domain\Auth\Services\AuthorizationService;
 use App\Domain\Auth\Services\AuthService;
+use App\Domain\Checkin\Jobs\ProcessarRelatoriosBordoJob;
+use App\Domain\Checkin\Repositories\AlertaOperacionalRepositoryInterface;
+use App\Domain\Checkin\Repositories\AuditoriaCheckinRepositoryInterface;
+use App\Domain\Checkin\Repositories\EloquentAlertaOperacionalRepository;
+use App\Domain\Checkin\Repositories\EloquentAuditoriaCheckinRepository;
+use App\Domain\Checkin\Repositories\EloquentRelatorioBordoRepository;
+use App\Domain\Checkin\Repositories\RelatorioBordoRepositoryInterface;
+use App\Domain\Checkin\Services\AlertaOperacionalService;
+use App\Domain\Checkin\Services\AuditoriaCheckinService;
+use App\Domain\Checkin\Services\InamarSubmissionService;
+use App\Domain\Checkin\Services\ManifestoBordoService;
+use App\Domain\Checkin\Services\RelatorioBordoService;
 use App\Domain\Navios\Repositories\EloquentNavioRepository;
 use App\Domain\Navios\Repositories\NavioRepositoryInterface;
 use App\Domain\Navios\Services\NavioService;
@@ -22,6 +36,11 @@ use App\Domain\Passageiros\Repositories\NecessidadeEspecialRepositoryInterface;
 use App\Domain\Passageiros\Repositories\PassageiroRepositoryInterface;
 use App\Domain\Passageiros\Repositories\PassagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\ReservaRepositoryInterface;
+use App\Domain\Passageiros\Services\BagagemService;
+use App\Domain\Passageiros\Services\CheckinPassageiroService;
+use App\Domain\Passageiros\Services\PassageiroService;
+use App\Domain\Passageiros\Services\PassagemService;
+use App\Domain\Passageiros\Services\ReservaService;
 use App\Domain\Portos\Repositories\EloquentPortoRepository;
 use App\Domain\Portos\Repositories\PortoRepositoryInterface;
 use App\Domain\TripulacaoMinima\Repositories\EloquentTripulacaoMinimaRepository;
@@ -30,10 +49,16 @@ use App\Domain\TripulacaoMinima\Services\TripulacaoMinimaService;
 use App\Domain\Viagens\Repositories\EloquentViagemRepository;
 use App\Domain\Viagens\Repositories\ViagemRepositoryInterface;
 use App\Domain\Viagens\Services\ViagemService;
+use App\Http\Controllers\Admin\ManifestoBordoController;
+use App\Http\Controllers\Admin\RelatorioBordoController;
 use App\Http\Middleware\AuthMiddleware;
+use App\Http\Middleware\AuthorizeMiddleware;
 use App\Http\Middleware\GuestMiddleware;
+use App\Http\Middleware\ThrottleRequests;
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Support\Facades\Route;
 use Dotenv\Dotenv;
+use Illuminate\Cache\CacheManager;
 use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Container\Container;
 use Illuminate\Database\Capsule\Manager as Capsule;
@@ -73,7 +98,9 @@ if (env('APP_DEBUG', true)) {
 }
 
 $container = new Container;
+$GLOBALS['container'] = $container;
 Container::setInstance($container);
+Facade::clearResolvedInstances();
 Facade::setFacadeApplication($container);
 
 // Config
@@ -100,6 +127,11 @@ $container->instance('events', $events);
 // Filesystem
 $filesystem = new Filesystem;
 $container->instance('files', $filesystem);
+
+// Cache (array por omissão; file para throttle persistente entre pedidos)
+$cacheManager = new CacheManager($container);
+$container->instance('cache', $cacheManager);
+$container->singleton(CacheManager::class, fn () => $cacheManager);
 
 // Validation (Illuminate\Validation without Laravel framework)
 $translationLoader = new FileLoader(
@@ -152,6 +184,14 @@ $container->singleton(Session::class, function () {
     return new Session;
 });
 
+$container->singleton(CsrfTokenManager::class, function ($container) {
+    return new CsrfTokenManager($container->make(Session::class));
+});
+
+$container->singleton(AuthorizationService::class, function () {
+    return new AuthorizationService;
+});
+
 $container->singleton(PortoRepositoryInterface::class, function () {
     return new EloquentPortoRepository;
 });
@@ -196,6 +236,18 @@ $container->singleton(UserRepositoryInterface::class, function () {
     return new EloquentUserRepository;
 });
 
+$container->singleton(AuditoriaCheckinRepositoryInterface::class, function () {
+    return new EloquentAuditoriaCheckinRepository;
+});
+
+$container->singleton(RelatorioBordoRepositoryInterface::class, function () {
+    return new EloquentRelatorioBordoRepository;
+});
+
+$container->singleton(AlertaOperacionalRepositoryInterface::class, function () {
+    return new EloquentAlertaOperacionalRepository;
+});
+
 // Domain Services
 $container->singleton(PassageiroService::class, function ($container) {
     return new PassageiroService(
@@ -226,12 +278,63 @@ $container->singleton(BagagemService::class, function ($container) {
     );
 });
 
+$container->singleton(AuditoriaCheckinService::class, function ($container) {
+    return new AuditoriaCheckinService(
+        $container->make(AuditoriaCheckinRepositoryInterface::class),
+    );
+});
+
 $container->singleton(CheckinPassageiroService::class, function ($container) {
     return new CheckinPassageiroService(
         $container->make(PassagemRepositoryInterface::class),
         $container->make(DocumentoPaxRepositoryInterface::class),
         $container->make(BagagemRepositoryInterface::class),
         $container->make(ReservaRepositoryInterface::class),
+        $container->make(AuditoriaCheckinRepositoryInterface::class),
+    );
+});
+
+$container->singleton(ManifestoBordoService::class, function ($container) {
+    return new ManifestoBordoService(
+        $container->make(ViagemRepositoryInterface::class),
+    );
+});
+
+$container->singleton(InamarSubmissionService::class, function ($container) {
+    return new InamarSubmissionService(
+        $container->make('config')->get('inamar', []),
+    );
+});
+
+$container->singleton(RelatorioBordoService::class, function ($container) {
+    return new RelatorioBordoService(
+        $container->make(RelatorioBordoRepositoryInterface::class),
+        $container->make(ManifestoBordoService::class),
+        $container->make(InamarSubmissionService::class),
+        (string) $container->make('config')->get('inamar.assinatura_secret', 'secil-inamar-dev-secret-2026'),
+    );
+});
+
+$container->singleton(AlertaOperacionalService::class, function ($container) {
+    return new AlertaOperacionalService(
+        $container->make(AlertaOperacionalRepositoryInterface::class),
+    );
+});
+
+$container->singleton(ProcessarRelatoriosBordoJob::class, function ($container) {
+    return new ProcessarRelatoriosBordoJob(
+        $container->make(RelatorioBordoRepositoryInterface::class),
+        $container->make(RelatorioBordoService::class),
+        $container->make(AlertaOperacionalService::class),
+        $container->make('config')->get('inamar', []),
+    );
+});
+
+$container->singleton(RelatorioBordoController::class, function ($container) {
+    return new RelatorioBordoController(
+        $container->make(ManifestoBordoController::class),
+        $container->make(ProcessarRelatoriosBordoJob::class),
+        (string) $container->make('config')->get('inamar.assinatura_secret', 'secil-inamar-dev-secret-2026'),
     );
 });
 
@@ -284,6 +387,9 @@ $container->bind(CallableDispatcherContract::class, function ($container) {
 
 $router->aliasMiddleware('auth', AuthMiddleware::class);
 $router->aliasMiddleware('guest', GuestMiddleware::class);
+$router->aliasMiddleware('csrf', VerifyCsrfToken::class);
+$router->aliasMiddleware('authorize', AuthorizeMiddleware::class);
+$router->aliasMiddleware('throttle', ThrottleRequests::class);
 
 $routes = $router->getRoutes();
 

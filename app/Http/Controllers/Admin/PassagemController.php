@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Domain\Checkin\Services\AuditoriaCheckinService;
+use App\Domain\Checkin\ValueObjects\CheckinContexto;
 use App\Domain\Passageiros\Repositories\DocumentoPaxRepositoryInterface;
 use App\Domain\Passageiros\Repositories\PassagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\ReservaRepositoryInterface;
 use App\Domain\Passageiros\Services\CheckinPassageiroService;
 use App\Domain\Passageiros\Services\PassagemService;
 use App\Domain\Shared\DomainException;
+use App\Domain\Shared\Enums\AcaoAuditoria;
 use App\Domain\Shared\Enums\StatusPassagem;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -23,6 +26,7 @@ final class PassagemController
         private readonly PassagemRepositoryInterface $repo,
         private readonly ReservaRepositoryInterface $reservaRepo,
         private readonly DocumentoPaxRepositoryInterface $documentoRepo,
+        private readonly ?AuditoriaCheckinService $auditoriaService = null,
     ) {}
 
     public function index(Request $request): Response
@@ -142,6 +146,7 @@ final class PassagemController
                 passagemId: $id,
                 documentoId: $validated['documento_id'],
                 bagagensData: $validated['bagagens'] ?? [],
+                contexto: CheckinContexto::paraAdmin($request, 'Check-in via painel administrativo'),
             );
 
             flash()->success('Check-in realizado com sucesso');
@@ -154,10 +159,10 @@ final class PassagemController
         }
     }
 
-    public function checkout(string $id): Response
+    public function checkout(Request $request, string $id): Response
     {
         try {
-            $this->checkinService->executarCheckout($id);
+            $this->checkinService->executarCheckout($id, CheckinContexto::paraAdmin($request, 'Check-out via painel administrativo'));
 
             flash()->success('Check-out realizado com sucesso');
 
@@ -169,10 +174,18 @@ final class PassagemController
         }
     }
 
-    public function noShow(string $id): Response
+    public function noShow(Request $request, string $id): Response
     {
         try {
-            $this->service->marcarNoShow($id);
+            $passagem = $this->service->marcarNoShow($id);
+
+            $this->auditoriaService?->registrar(
+                passagemId: $id,
+                acao: AcaoAuditoria::NO_SHOW,
+                contexto: CheckinContexto::paraAdmin($request, 'Marcado como no-show pelo painel'),
+                viagemId: $passagem->partidaId,
+                statusNovo: $passagem->status->value,
+            );
 
             flash()->success('Passageiro marcado como no-show');
 
