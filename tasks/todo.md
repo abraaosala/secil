@@ -3,7 +3,7 @@
 > Tasks tracked in this markdown checklist. Each task has acceptance criteria, verification steps, and file references.
 > Plan document: `tasks/plan.md`
 
-## Current Status (atualizado em 2026-12-22)
+## Current Status (atualizado em 2026-12-24)
 
 - [x] MCP: `chrome-devtools` adicionado em `.mcp.json` (npx `chrome-devtools-mcp@latest`).
 - [x] Fundação/core implementado: Shared Domain, migration de permissions/roles, Portos/Navios/Viagens/Tripulação Mínima/Passageiros (domínio + persistência + admin CRUD + views) e endpoints/UI base de terminal check-in.
@@ -12,7 +12,9 @@
 - [x] Validação atual (branch `feat/checkin-bordo-manifesto`): `pint --test` limpo; `pest --compact` = 144 passed (376 assertions); `composer validate --strict` ok; `npm run build -- --bypass-lock` ok; `php console inamar:processar` ok.
 - [x] Correção UI (commit `d851c71`): Alpine.js empacotado via Vite (`resources/js/app.js`), `x-cloak` e menu lateral off-canvas CSS (`resources/views/layouts/app.blade.php`, `resources/css/app.css`) — dropdown/menu superior esquerdo fecha em desktop e mobile (hambúrguer, overlay, Escape, link de nav e resize). Validado em Chrome headless (CDP): zero erros de console, estados desktop/mobile corretos.
 - [x] Fase 6 (auditabilidade + relatórios assinados INAMAR + alertas): migrations `checkin_auditorias`, `relatorios_bordo`, `alertas_operacionais`; domínio em `app/Domain/Checkin/*`; `CheckinContexto` captura quem/quando/terminal/motivo em check-in/out (terminal, admin, no-show e falhas); `RelatorioBordo` hash SHA256 + assinatura HMAC-SHA256 e estados INAMAR (`pendente/enviado/aceite/rejeitado`); `ProcessarRelatoriosBordoJob` + comando `php console inamar:processar` (registado via `console.dist`, copiado automaticamente pelo composer); painéis `/admin/auditoria`, `/admin/relatorios`, `/admin/alertas`, integrados no manifesto de bordo. Cobertura: `tests/Feature/Fase6CheckinInamarFeatureTest.php`.
-- [ ] Pendências principais: seeders/factories formais (`database/seeders` ausente), Fase 6 opcional (offline-first/PWA, notificações multi-canal), hardening (CSRF/authz), Fase 7 dashboard/relatórios gerenciais, integrações reais, polish/QA browser.
+- [x] PRs #1–#10 fundidas em `main` (CI 7/7 verde): Fase 6 completa, hardening CSRF + autorização fail-closed (PR #10), upgrades Dependabot (incl. Tailwind v4 com migração `@utility`/`@source inline()` e PHPStan 2.4), fixes de CI (MySQL 8.4 + migrate/seed, `phinx.php` env fallback, baseline PHPStan).
+- [x] Segurança adicional: security headers (CSP/HSTS/X-Frame-Options/nosniff/Referrer-Policy/Permissions-Policy) + `audit_logs` com observers em models críticos.
+- [ ] Pendências principais: factories/seeders formais de demo (`database/seeds` tem 5 seeders; `database/factories` só `PortoFactory`), Fase 7 dashboard/relatórios gerenciais, Fase 8 notificações multi-canal e integrações reais, Fase 9 performance/a11y/documentação, redução do `phpstan-baseline.neon`, validação browser pós-Tailwind v4.
 - [x] Higiene: removidos resíduos de smoke test do DB local (`navios.id=452` Smoke Test Navio + `tripulacao_minima.id=824`; sem viagens/tripulação embarcada ligadas).
 
 ## Phase 0: Setup & Foundation
@@ -1418,13 +1420,13 @@
 ---
 
 ## Next Actions
-1. **Limpar resíduos de smoke test** no DB local (`Smoke Test Navio` e relacionados) se não forem necessários.
-2. **Criar seeders/factories formais** (`database/seeders`, `database/factories`) para Portos/Roles/Admin/demo.
-3. **Fechar Fase 6 (Check-in/out)**: auditoria/estado persistido ponta-a-ponta, relatório de bordo PDF INAMAR, lista de bordo operacional, alertas mínimos.
-4. **Hardening**: CSRF, autorização por roles/permissions, validação de uploads/documentos, revisão endpoints terminal.
-5. **Validar UI/fluxos no browser via Chrome DevTools MCP** (config já adicionada em `.mcp.json`; reiniciar sessão MCP se necessário).
+1. **Validar UI/fluxos no browser** após a migração Tailwind v4 (sidebar colapsada, `status-*`/`badge-*` dinâmicos, terminal touch, manifesto/PDF).
+2. **Fase 7 — Dashboard & Relatórios Gerenciais** (KPIs tempo real, export CSV/PDF de ocupação/receita/pontualidade/no-show).
+3. **Criar factories/seeders formais de demo** (`database/factories`, `database/seeds`) para Portos/Roles/Admin/Passageiros/Navios/Viagens.
+4. **Fase 9 — Performance, Acessibilidade e Documentação**: índices/EXPLAIN, axe-core/Lighthouse ≥ 90, `README.md` + `docs/{architecture,api,deployment,operations}.md` (com exceções em `.gitignore`), redução progressiva do `phpstan-baseline.neon`.
+5. **Fase 8 — Notificações & Integrações** (WhatsApp/SMS/Email, portal vendas, Multicaixa, AIS/INAMAR) mediante credenciais.
 6. **Atualizar este TODO/plan.md** continuamente após cada entrega.
 
 ---
-*Última atualização: 2026-04-20*
+*Última atualização: 2026-12-24*
 *Baseado em: tasks/plan.md (spec Secil Marítima)*

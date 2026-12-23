@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Application\Services\FlashService;
 use App\Core\Security\CsrfTokenManager;
+use App\Domain\Audit\Observers\AuditObserver;
+use App\Domain\Audit\Services\AuditLogService;
 use App\Core\Session\Session;
 use App\Domain\Auth\Repositories\EloquentUserRepository;
 use App\Domain\Auth\Repositories\UserRepositoryInterface;
@@ -49,11 +51,24 @@ use App\Domain\TripulacaoMinima\Services\TripulacaoMinimaService;
 use App\Domain\Viagens\Repositories\EloquentViagemRepository;
 use App\Domain\Viagens\Repositories\ViagemRepositoryInterface;
 use App\Domain\Viagens\Services\ViagemService;
+use App\Infrastructure\Persistence\Eloquent\Auth\User as EloquentUser;
+use App\Infrastructure\Persistence\Eloquent\Checkin\AlertaOperacional;
+use App\Infrastructure\Persistence\Eloquent\Checkin\RelatorioBordo;
+use App\Infrastructure\Persistence\Eloquent\Navios\Navio;
+use App\Infrastructure\Persistence\Eloquent\Navios\RequisitoTripulacaoMinima;
+use App\Infrastructure\Persistence\Eloquent\Navios\TripulacaoEmbarcada;
+use App\Infrastructure\Persistence\Eloquent\Navios\Viagem as EloquentViagem;
+use App\Infrastructure\Persistence\Eloquent\Passageiros\Bagagem;
+use App\Infrastructure\Persistence\Eloquent\Passageiros\DocumentoPax;
+use App\Infrastructure\Persistence\Eloquent\Passageiros\Passageiro;
+use App\Infrastructure\Persistence\Eloquent\Passageiros\Passagem;
+use App\Infrastructure\Persistence\Eloquent\Passageiros\Reserva;
 use App\Http\Controllers\Admin\ManifestoBordoController;
 use App\Http\Controllers\Admin\RelatorioBordoController;
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\AuthorizeMiddleware;
 use App\Http\Middleware\GuestMiddleware;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ThrottleRequests;
 use App\Http\Middleware\VerifyCsrfToken;
 use App\Support\Facades\Route;
@@ -371,6 +386,35 @@ $container->singleton(FlashService::class, function ($container) {
     );
 });
 
+$container->singleton(AuditLogService::class, fn () => new AuditLogService);
+
+$container->singleton(SecurityHeaders::class, function ($container) {
+    return new SecurityHeaders((array) $container->make('config')->get('security', []));
+});
+
+// Auditabilidade de CRUD em models críticos (check-in/out já tem checkin_auditorias).
+$auditObserver = new AuditObserver($container->make(AuditLogService::class));
+$auditedModels = [
+    EloquentUser::class,
+    Passageiro::class,
+    DocumentoPax::class,
+    Reserva::class,
+    Passagem::class,
+    Bagagem::class,
+    Navio::class,
+    EloquentViagem::class,
+    TripulacaoEmbarcada::class,
+    RequisitoTripulacaoMinima::class,
+    AlertaOperacional::class,
+    RelatorioBordo::class,
+];
+
+foreach ($auditedModels as $modelClass) {
+    if (! $events->hasListeners('eloquent.created: '.$modelClass)) {
+        $modelClass::observe($auditObserver);
+    }
+}
+
 // Router
 $router = new Router($events, $container);
 $container->instance('router', $router);
@@ -390,6 +434,7 @@ $router->aliasMiddleware('guest', GuestMiddleware::class);
 $router->aliasMiddleware('csrf', VerifyCsrfToken::class);
 $router->aliasMiddleware('authorize', AuthorizeMiddleware::class);
 $router->aliasMiddleware('throttle', ThrottleRequests::class);
+$router->aliasMiddleware('security', SecurityHeaders::class);
 
 $routes = $router->getRoutes();
 

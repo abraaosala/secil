@@ -213,9 +213,9 @@ jobs:
         run: composer audit --format=plain
 
       - name: NPM audit (high+)
-        # Tailwind 3.x transitives (braces/micromatch/chokidar) are unfixable
-        # without a breaking bump to v4 - report but do not block CI.
-        run: npm audit --audit-level=high || echo "::warning::npm audit found vulnerabilities (see log). Tailwind 3.x transitives require v4 bump - tracked separately."
+        # Remaining high advisory: zod <4.6.6 via @salasolucoes/mcp (dev-only MCP server,
+        # no upstream fix available yet) - report but do not block CI.
+        run: npm audit --audit-level=high || echo "::warning::npm audit found vulnerabilities (see log). zod <4.6.6 via @salasolucoes/mcp has no upstream fix - tracked separately."
 
   ci-success:
     name: CI Success
