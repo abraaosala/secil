@@ -12,8 +12,14 @@ final class GuestMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (session()->has('user_id')) {
+        if (auth_check()) {
             return redirect(url('/admin'));
+        }
+
+        // Sessão órfã (utilizador removido/recriado): limpa antes de mostrar o login,
+        // evitando o ciclo /login -> /admin -> /login.
+        if (session()->has('user_id')) {
+            auth_clear();
         }
 
         return $next($request);

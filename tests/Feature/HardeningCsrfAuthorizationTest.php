@@ -317,6 +317,24 @@ it('resolves role permissions through AuthorizationService with admin as superus
         ->and($authz->permissionForRoute('rota.nao.mapeada'))->toBeNull();
 });
 
+it('clears orphaned session instead of looping between login and admin', function (): void {
+    $_SESSION = [
+        'user_id' => 999999,
+        'user_name' => 'Utilizador Removido',
+        'user_email' => 'removido@secil.co.ao',
+    ];
+
+    $login = hardeningDispatch('GET', '/login');
+    expect($login->getStatusCode())->toBe(200)
+        ->and($_SESSION)->not->toHaveKey('user_id');
+
+    $_SESSION['user_id'] = 999999;
+    $admin = hardeningDispatch('GET', '/admin');
+    expect($admin->getStatusCode())->toBe(302)
+        ->and($admin->headers->get('Location'))->toContain('/login')
+        ->and($_SESSION)->not->toHaveKey('user_id');
+});
+
 it('throttles excessive login attempts', function (): void {
     for ($i = 0; $i < 11; $i++) {
         $_SESSION = [];

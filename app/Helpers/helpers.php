@@ -263,7 +263,16 @@ if (! function_exists('auth_user')) {
 if (! function_exists('auth_check')) {
     function auth_check(): bool
     {
-        return session()->has('user_id');
+        return auth_user() !== null;
+    }
+}
+
+if (! function_exists('auth_clear')) {
+    function auth_clear(): void
+    {
+        session()->remove('user_id');
+        session()->remove('user_name');
+        session()->remove('user_email');
     }
 }
 
