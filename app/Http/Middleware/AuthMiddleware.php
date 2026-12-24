@@ -13,7 +13,11 @@ final class AuthMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! session()->has('user_id')) {
+        if (! auth_check()) {
+            if (session()->has('user_id')) {
+                auth_clear();
+            }
+
             if ($request->expectsJson() || str_starts_with($request->getPathInfo(), '/terminal/')) {
                 return new JsonResponse([
                     'success' => false,
