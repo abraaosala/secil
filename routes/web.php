@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\BagagemController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ManifestoBordoController;
 use App\Http\Controllers\Admin\NavioController;
+use App\Http\Controllers\Admin\NotificacaoController;
 use App\Http\Controllers\Admin\PassageiroController;
 use App\Http\Controllers\Admin\PassagemController;
 use App\Http\Controllers\Admin\RelatorioBordoController;
@@ -15,9 +16,16 @@ use App\Http\Controllers\Admin\RelatorioGerencialController;
 use App\Http\Controllers\Admin\ReservaController;
 use App\Http\Controllers\Admin\TripulacaoMinimaController;
 use App\Http\Controllers\Admin\ViagemController;
+use App\Http\Controllers\Admin\WebhookLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TerminalController;
+use App\Http\Controllers\Webhook\PortalVendasWebhookController;
 use App\Support\Facades\Route;
+
+// Webhook do Portal de Vendas: autenticado por HMAC/Bearer (sem sessão nem CSRF).
+Route::post('/webhook/portal-vendas', PortalVendasWebhookController::class)
+    ->name('webhook.portal-vendas')
+    ->middleware(['security', 'throttle:60,60']);
 
 Route::middleware(['security', 'csrf'])->group(function () {
     // Public / Auth routes
@@ -130,6 +138,12 @@ Route::middleware(['security', 'csrf'])->group(function () {
         // Alertas operacionais
         Route::get('alertas', [AlertaOperacionalController::class, 'index'])->name('alertas.index');
         Route::post('alertas/{id}/resolver', [AlertaOperacionalController::class, 'resolver'])->name('alertas.resolver');
+
+        // Notificações multi-canal e integrações
+        Route::get('notificacoes', [NotificacaoController::class, 'index'])->name('notificacoes.index');
+        Route::post('notificacoes/processar', [NotificacaoController::class, 'processar'])->name('notificacoes.processar');
+        Route::post('notificacoes/teste', [NotificacaoController::class, 'enviarTeste'])->name('notificacoes.teste');
+        Route::get('webhooks', [WebhookLogController::class, 'index'])->name('webhooks.index');
 
         // Viagem Status Transitions
         Route::post('viagens/{id}/abrir-checkin', [ViagemController::class, 'abrirCheckin'])->name('viagens.abrir-checkin');

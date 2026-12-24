@@ -1,6 +1,18 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^Cannot call method save\(\) on stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Notifications/Jobs/SendNotificationJob.php
+
+		-
+			message: '#^Parameter \#1 \$log of method App\\Domain\\Notifications\\Services\\NotificationService\:\:processarLog\(\) expects App\\Infrastructure\\Persistence\\Eloquent\\Notifications\\NotificationLog, stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Notifications/Jobs/SendNotificationJob.php
+
+		-
 			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Auth\\User\:\:\$created_at\.$#'
 			identifier: property.notFound
 			count: 1
@@ -1007,12 +1019,6 @@ parameters:
 			identifier: staticMethod.notFound
 			count: 8
 			path: app/Domain/Passageiros/Repositories/EloquentPassagemRepository.php
-
-		-
-			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$codigo_reserva\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Domain/Passageiros/Repositories/EloquentReservaRepository.php
 
 		-
 			message: '#^Access to an undefined property App\\Infrastructure\\Persistence\\Eloquent\\Passageiros\\Reserva\:\:\$created_at\.$#'

@@ -232,6 +232,32 @@
                     </a>
                 </li>
                 @endif
+                @if (can_permission('notificacoes.ver'))
+                <li>
+                    <a href="{{ url('/admin/notificacoes') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="nav-text">Notificações</span>
+                    </a>
+                </li>
+                @endif
+                @if (can_permission('webhooks.ver'))
+                <li>
+                    <a href="{{ url('/admin/webhooks') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span class="nav-text">Webhooks</span>
+                    </a>
+                </li>
+                @endif
 
                 @if (can_permission('terminal.operar'))
                 <li class="pt-4 mt-4 border-t border-ocean-700">

@@ -14,7 +14,8 @@
 - [x] Fase 6 (auditabilidade + relatórios assinados INAMAR + alertas): migrations `checkin_auditorias`, `relatorios_bordo`, `alertas_operacionais`; domínio em `app/Domain/Checkin/*`; `CheckinContexto` captura quem/quando/terminal/motivo em check-in/out (terminal, admin, no-show e falhas); `RelatorioBordo` hash SHA256 + assinatura HMAC-SHA256 e estados INAMAR (`pendente/enviado/aceite/rejeitado`); `ProcessarRelatoriosBordoJob` + comando `php console inamar:processar` (registado via `console.dist`, copiado automaticamente pelo composer); painéis `/admin/auditoria`, `/admin/relatorios`, `/admin/alertas`, integrados no manifesto de bordo. Cobertura: `tests/Feature/Fase6CheckinInamarFeatureTest.php`.
 - [x] PRs #1–#10 fundidas em `main` (CI 7/7 verde): Fase 6 completa, hardening CSRF + autorização fail-closed (PR #10), upgrades Dependabot (incl. Tailwind v4 com migração `@utility`/`@source inline()` e PHPStan 2.4), fixes de CI (MySQL 8.4 + migrate/seed, `phinx.php` env fallback, baseline PHPStan).
 - [x] Segurança adicional: security headers (CSP/HSTS/X-Frame-Options/nosniff/Referrer-Policy/Permissions-Policy) + `audit_logs` com observers em models críticos.
-- [ ] Pendências principais: factories/seeders formais de demo (`database/seeds` tem 5 seeders; `database/factories` só `PortoFactory`), Fase 7 dashboard/relatórios gerenciais, Fase 8 notificações multi-canal e integrações reais, Fase 9 performance/a11y/documentação, redução do `phpstan-baseline.neon`, validação browser pós-Tailwind v4.
+- [x] Fase 8 (8.1 + 8.2) em `feat/fase8-notificacoes-integracoes`: `NotificationService` multi-canal (WhatsApp Z-API/SMS/Email) com drivers em modo simulação por omissão, 6 templates Blade, `SendNotificationJob` (retry 3x/backoff), `notification_logs`, painel `/admin/notificacoes` e comando `php console notifications:processar`; webhook autenticado `POST /webhook/portal-vendas` (HMAC-SHA256/Bearer) com criação de Passageiro→Reserva→Passagem→QR, idempotência por `codigo_reserva`, `webhook_logs` e painel `/admin/webhooks`. Cobertura: `tests/Feature/Fase8NotificationsWebhookFeatureTest.php` (6 testes).
+- [ ] Pendências principais: factories/seeders formais de demo (`database/seeds` tem 5 seeders; `database/factories` só `PortoFactory`), Fase 8.3–8.6 (integrações reais com sandbox), Fase 9 performance/a11y/documentação, redução do `phpstan-baseline.neon`, validação browser pós-Tailwind v4.
 - [x] Higiene: removidos resíduos de smoke test do DB local (`navios.id=452` Smoke Test Navio + `tripulacao_minima.id=824`; sem viagens/tripulação embarcada ligadas).
 
 ## Phase 0: Setup & Foundation
@@ -1112,27 +1113,27 @@
 
 ## Phase 8: Notificações & Integrações
 
-> **Status geral:** ⏳ Pendente.
+> **Status geral:** ⏳ Parcial — 8.1 e 8.2 concluídos em `feat/fase8-notificacoes-integracoes` (modo simulação/mock); 8.3–8.6 pendentes.
 
 ### Task 8.1: Sistema Notificações (WhatsApp, SMS, Email)
 **Description:** Serviço unificado notificações multi-canal.
 
 **Acceptance criteria:**
-- [ ] `NotificationService` com drivers: `WhatsAppDriver` (Z-API Angola), `SmsDriver` (Unitel/Movicel), `EmailDriver` (SMTP)
-- [ ] Templates Blade: `resources/views/notifications/*.blade.php` (confirmação reserva, lembrete check-in 24h/2h, no-show, atraso, cancelamento, fatura)
-- [ ] Queue jobs: `SendNotificationJob` (assíncrono, retry 3x, backoff)
-- [ ] Log notificações enviadas/falhas (tabela `notification_logs`)
+- [x] `NotificationService` com drivers: `WhatsAppDriver` (Z-API Angola), `SmsDriver` (Unitel/Movicel), `EmailDriver` (SMTP)
+- [x] Templates Blade: `resources/views/notifications/*.blade.php` (confirmação reserva, lembrete check-in 24h/2h, no-show, atraso, cancelamento, fatura)
+- [x] Queue jobs: `SendNotificationJob` (assíncrono, retry 3x, backoff)
+- [x] Log notificações enviadas/falhas (tabela `notification_logs`)
 
 **Verification:**
-- [ ] `composer pest --filter=Notifications` passa
-- [ ] Envio teste WhatsApp/SMS/Email funciona
+- [x] `php vendor/bin/pest --filter=Fase8` passa
+- [x] Envio teste WhatsApp/SMS/Email funciona (modo simulação via painel `/admin/notificacoes` e `php console notifications:processar`)
 
 **Dependencies:** Task 0.1 (dependências), Phase 0-6 (eventos domínio)
 
 **Files likely touched:**
-- `app/Infrastructure/Notifications/NotificationService.php`
-- `app/Infrastructure/Notifications/Drivers/*.php`
-- `app/Domain/Checkin/Jobs/SendNotificationJob.php`
+- `app/Domain/Notifications/Services/NotificationService.php`
+- `app/Domain/Notifications/Drivers/*.php`
+- `app/Domain/Notifications/Jobs/SendNotificationJob.php`
 - `resources/views/notifications/*.blade.php`
 - `database/migrations/*_create_notification_logs_table.php`
 
@@ -1144,16 +1145,16 @@
 **Description:** Webhook para receber reservas do portal.
 
 **Acceptance criteria:**
-- [ ] Controller: `PortalVendasWebhookController` (POST `/webhook/portal-vendas`)
-- [ ] Validação payload (assinatura HMAC ou Bearer token)
-- [ ] Processa: cria Passageiro (se novo) → Reserva → Passagem → QR code
-- [ ] Resposta JSON: `{ success: true, reserva_id, passagem_id, qr_code }` ou erro
-- [ ] Logs webhook (tabela `webhook_logs`) para debug/reprocessamento
-- [ ] Idempotência (mesmo `codigo_reserva` não duplica)
+- [x] Controller: `PortalVendasWebhookController` (POST `/webhook/portal-vendas`)
+- [x] Validação payload (assinatura HMAC ou Bearer token)
+- [x] Processa: cria Passageiro (se novo) → Reserva → Passagem → QR code
+- [x] Resposta JSON: `{ success: true, reserva_id, passagem_id, qr_code }` ou erro
+- [x] Logs webhook (tabela `webhook_logs`) para debug/reprocessamento
+- [x] Idempotência (mesmo `codigo_reserva` não duplica)
 
 **Verification:**
-- [ ] `composer pest --filter=PortalVendasWebhook` passa
-- [ ] Teste manual: `curl -X POST ...` cria reserva completa
+- [x] `php vendor/bin/pest --filter=Fase8` passa
+- [x] Teste manual: `curl -X POST ...` cria reserva completa (com `X-Portal-Signature`)
 
 **Dependencies:** Task 2 (Passageiros), Task 8.1 (Notificações para confirmação)
 
