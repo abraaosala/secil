@@ -13,3 +13,4 @@
 !/docs/plans/
 !/docs/plans/**
 AGENTS.md
+/composer.lock
