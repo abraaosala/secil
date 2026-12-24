@@ -106,6 +106,12 @@ return [
         'admin.alertas.index' => 'alertas.ver',
         'admin.alertas.resolver' => 'alertas.resolver',
 
+        // Notificações e integrações
+        'admin.notificacoes.index' => 'notificacoes.ver',
+        'admin.notificacoes.processar' => 'notificacoes.processar',
+        'admin.notificacoes.teste' => 'notificacoes.enviar',
+        'admin.webhooks.index' => 'webhooks.ver',
+
         // Tripulação mínima
         'admin.tripulacao.requisitos' => 'tripulacao.ver',
         'admin.tripulacao.tripulantes' => 'tripulacao.ver',

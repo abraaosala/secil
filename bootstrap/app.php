@@ -23,9 +23,16 @@ use App\Domain\Checkin\Services\AuditoriaCheckinService;
 use App\Domain\Checkin\Services\InamarSubmissionService;
 use App\Domain\Checkin\Services\ManifestoBordoService;
 use App\Domain\Checkin\Services\RelatorioBordoService;
+use App\Domain\Integrations\Services\PortalVendasWebhookService;
 use App\Domain\Navios\Repositories\EloquentNavioRepository;
 use App\Domain\Navios\Repositories\NavioRepositoryInterface;
 use App\Domain\Navios\Services\NavioService;
+use App\Domain\Notifications\Drivers\EmailDriver;
+use App\Domain\Notifications\Drivers\SmsDriver;
+use App\Domain\Notifications\Drivers\WhatsAppDriver;
+use App\Domain\Notifications\Jobs\SendNotificationJob;
+use App\Domain\Notifications\Services\NotificationService;
+use App\Domain\Notifications\Services\NotificationTemplateService;
 use App\Domain\Passageiros\Repositories\BagagemRepositoryInterface;
 use App\Domain\Passageiros\Repositories\DocumentoPaxRepositoryInterface;
 use App\Domain\Passageiros\Repositories\EloquentBagagemRepository;
@@ -371,6 +378,43 @@ $container->singleton(TripulacaoMinimaService::class, function ($container) {
         $container->make(TripulacaoMinimaRepositoryInterface::class),
         $container->make(NavioRepositoryInterface::class),
         $container->make(ViagemRepositoryInterface::class),
+    );
+});
+
+$container->singleton(NotificationTemplateService::class, fn () => new NotificationTemplateService);
+
+$container->singleton(NotificationService::class, function ($container) {
+    $cfg = $container->make('config')->get('notifications', []);
+    $simulacao = (bool) ($cfg['modo_simulacao'] ?? true);
+
+    return new NotificationService(
+        $container->make(NotificationTemplateService::class),
+        [
+            'whatsapp' => new WhatsAppDriver($cfg['whatsapp'] ?? [], $simulacao),
+            'sms' => new SmsDriver($cfg['sms'] ?? [], $simulacao),
+            'email' => new EmailDriver($cfg['email'] ?? [], $simulacao),
+        ],
+        $cfg,
+    );
+});
+
+$container->singleton(SendNotificationJob::class, function ($container) {
+    return new SendNotificationJob(
+        $container->make(NotificationService::class),
+        $container->make('config')->get('notifications', []),
+    );
+});
+
+$container->singleton(PortalVendasWebhookService::class, function ($container) {
+    return new PortalVendasWebhookService(
+        $container->make(PassageiroService::class),
+        $container->make(DocumentoPaxRepositoryInterface::class),
+        $container->make(ReservaService::class),
+        $container->make(ReservaRepositoryInterface::class),
+        $container->make(PassagemService::class),
+        $container->make(PassagemRepositoryInterface::class),
+        $container->make(NotificationService::class),
+        $container->make('config')->get('portal_vendas', []),
     );
 });
 

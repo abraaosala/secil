@@ -173,4 +173,23 @@ if (class_exists(\App\Domain\Checkin\Jobs\ProcessarRelatoriosBordoJob::class)) {
     ));
 }
 
+// Comandos operacionais da Secil (Fase 8 — Notificações)
+if (class_exists(\App\Domain\Notifications\Services\NotificationService::class)) {
+    $notificacoesConfig = $configData['notifications'] ?? [];
+    $simulacao = (bool) ($notificacoesConfig['modo_simulacao'] ?? true);
+    $notificationService = new \App\Domain\Notifications\Services\NotificationService(
+        new \App\Domain\Notifications\Services\NotificationTemplateService,
+        [
+            'whatsapp' => new \App\Domain\Notifications\Drivers\WhatsAppDriver($notificacoesConfig['whatsapp'] ?? [], $simulacao),
+            'sms' => new \App\Domain\Notifications\Drivers\SmsDriver($notificacoesConfig['sms'] ?? [], $simulacao),
+            'email' => new \App\Domain\Notifications\Drivers\EmailDriver($notificacoesConfig['email'] ?? [], $simulacao),
+        ],
+        $notificacoesConfig,
+    );
+
+    $app->add(new \App\Console\Commands\ProcessarNotificacoesCommand(
+        new \App\Domain\Notifications\Jobs\SendNotificationJob($notificationService, $notificacoesConfig),
+    ));
+}
+
 $app->run();

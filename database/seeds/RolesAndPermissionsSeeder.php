@@ -91,6 +91,10 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
             'relatorio_gerencial.ver',
             'alertas.ver',
             'alertas.resolver',
+            'notificacoes.ver',
+            'notificacoes.enviar',
+            'notificacoes.processar',
+            'webhooks.ver',
         ];
 
         $permsTable = $this->table('permissions');
@@ -126,6 +130,7 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
                 'relatorio_bordo.resposta', 'relatorio_bordo.processar',
                 'relatorio_gerencial.ver',
                 'alertas.ver', 'alertas.resolver',
+                'notificacoes.ver', 'notificacoes.enviar', 'notificacoes.processar', 'webhooks.ver',
             ],
             'balcao_checkin' => [
                 'dashboard.ver',
@@ -147,6 +152,7 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
                 'auditoria.ver',
                 'relatorio_bordo.ver', 'relatorio_bordo.gerar', 'relatorio_bordo.enviar',
                 'alertas.ver', 'alertas.resolver',
+                'notificacoes.ver', 'notificacoes.enviar', 'notificacoes.processar', 'webhooks.ver',
             ],
             'apoio_terminal' => [
                 'dashboard.ver',
