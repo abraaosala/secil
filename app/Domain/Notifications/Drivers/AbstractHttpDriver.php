@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace App\Domain\Notifications\Drivers;
 
 use RuntimeException;
+use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Throwable;
 
 abstract class AbstractHttpDriver implements NotificationDriverInterface
 {
     /** @param array<string, mixed> $config */
-    /** @param array<string, mixed> $config */
     public function __construct(
         protected readonly array $config = [],
         private readonly bool $modoSimulacao = true,
+        private readonly ?HttpClientInterface $http = null,
     ) {}
 
     /** @return array<string, string> */
@@ -39,33 +42,18 @@ abstract class AbstractHttpDriver implements NotificationDriverInterface
             ];
         }
 
-        $body = json_encode($this->payload($destinatario, $mensagem, $assunto), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-        $headers = array_merge(['Content-Type: application/json', 'Accept: application/json'], $this->headers());
+        $client = $this->http ?? HttpClient::create();
 
-        $context = stream_context_create([
-            'http' => [
-                'method' => 'POST',
-                'header' => implode("\r\n", $headers),
-                'content' => $body,
+        try {
+            $response = $client->request('POST', $url, [
+                'json' => $this->payload($destinatario, $mensagem, $assunto),
+                'headers' => array_merge(['Accept: application/json'], $this->headers()),
                 'timeout' => max(1, (int) ($this->config['timeout_segundos'] ?? 10)),
-                'ignore_errors' => true,
-            ],
-        ]);
-
-        $stream = @fopen($url, 'rb', false, $context);
-        if ($stream === false) {
-            throw new RuntimeException('Não foi possível contactar o endpoint '.$this->canal()->value);
-        }
-
-        $respostaBruta = (string) stream_get_contents($stream);
-        $respostaHeaders = stream_get_meta_data($stream)['wrapper_data'] ?? [];
-        fclose($stream);
-
-        $statusCode = 0;
-        foreach ($respostaHeaders as $linha) {
-            if (preg_match('#HTTP/\S+\s+(\d{3})#', (string) $linha, $m) === 1) {
-                $statusCode = (int) $m[1];
-            }
+            ]);
+            $statusCode = $response->getStatusCode();
+            $respostaBruta = $response->getContent(false);
+        } catch (Throwable $e) {
+            throw new RuntimeException('Não foi possível contactar o endpoint '.$this->canal()->value.': '.$e->getMessage(), 0, $e);
         }
 
         if ($statusCode >= 400) {

@@ -27,6 +27,8 @@
         "spatie/laravel-permission": "^8.6",
         "symfony/config": "^8.1",
         "symfony/filesystem": "^8.1",
+        "symfony/http-client": "^7.4",
+        "symfony/mailer": "^7.4",
         "symfony/psr-http-message-bridge": "^8.2",
         "symfony/var-dumper": "^7.4",
         "vlucas/phpdotenv": "^5.6"
