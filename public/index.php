@@ -15,6 +15,7 @@ use Psr\Http\Message\ResponseInterface;
 use Symfony\Bridge\PsrHttpMessage\Factory\HttpFoundationFactory;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
@@ -42,6 +43,8 @@ try {
     flash()->error(implode(' ', $messages));
     flash()->setOldInput($request->except(['_token', 'password', 'password_confirmation']));
     $response = back();
+} catch (HttpExceptionInterface $e) {
+    $response = new Response('', $e->getStatusCode(), $e->getHeaders());
 }
 
 if ($response instanceof Response) {

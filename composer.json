@@ -46,6 +46,7 @@
         ]
     },
     "scripts": {
+        "pest": "vendor/bin/pest",
         "post-install-cmd": [
             "@php -r \"copy('console.dist', 'console'); chmod('console', 0755);\""
         ],

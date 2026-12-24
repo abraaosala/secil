@@ -193,6 +193,19 @@
                     </a>
                 </li>
                 @endif
+                @if (can_permission('relatorio_gerencial.ver'))
+                <li>
+                    <a href="{{ url('/admin/relatorios-gerenciais') }}"
+                       class="nav-link"
+                       :class="{ collapsed: sidebarCollapsed }"
+                       @click="sidebarOpen = false">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span class="nav-text">Relatórios Gerenciais</span>
+                    </a>
+                </li>
+                @endif
                 @if (can_permission('auditoria.ver'))
                 <li>
                     <a href="{{ url('/admin/auditoria') }}"
