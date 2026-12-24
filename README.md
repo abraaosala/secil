@@ -1,89 +1,171 @@
-# Sala Framework 🚀
+# Secil Marítima — Gestão de Passageiros e Terminais Marítimos
 
-Um mini-framework em PHP prático, leve e moderno, construído utilizando os poderosos e flexíveis componentes do Eloquent (Illuminate) e Symfony Console. Esta base funciona como um esqueleto (boilerplate) pronto para o início de qualquer projeto PHP com uma estrutura organizada (MVC/CSR).
+Sistema operacional web para logística de passageiros, navios e check-in/out dos terminais marítimos da Secil Marítima (Angola). Construído sobre o boilerplate [`sala/framework`](https://github.com/salasolucoes/framework): componentes **Illuminate 12** e **Symfony** soltos (sem `laravel/framework`), **BladeOne**, **Phinx**, **MySQL**, **Vite 8 + Tailwind 4 + Alpine 3**.
 
-## 🧰 Requisitos
+Inclui gestão de portos, navios, viagens, passageiros, documentos angolanos, reservas, passagens com QR code, bagagens, tripulação mínima INAMAR, manifesto e relatórios de bordo assinados, dashboard, notificações multi-canal e integração por webhook com o Portal de Vendas (`prt.secilmaritima.ao`).
 
-- PHP `^8.4` ou superior
-- [Composer](https://packagist.org/packages/sala/framework) instalado na máquina
-- Node.js `^22` + npm (para build de assets com Vite + Tailwind)
+## Requisitos
 
-## 📦 Como Instalar
+- **PHP `^8.4`** (extensões `dom`, `mbstring`, `curl`, `json`, `libxml`, `zip`, `pdo_mysql`)
+- **Composer 2**
+- **MySQL 8.4** — `DB_DATABASE` deve satisfazer `/^[A-Za-z0-9_]+$/` (apenas MySQL)
+- **Node.js `^22` + npm** (build de assets)
 
-Para iniciar um projeto novo utilizando esta estrutura base, execute no terminal:
-
-```bash
-composer create-project sala/framework nome-do-meu-projeto
-```
-
-Isso irá clonar todo este espaço de trabalho com os arquivos mínimos e dependências instaladas.
-
-## 🚀 Como Executar
-
-Durante o desenvolvimento, o seu ambiente possibilita rodar o servidor embutido do PHP junto com a observação (watch) e compilação do Front-End com Vite + Tailwind. Exiba a sua aplicação no navegador através do comando:
+## Instalação e arranque
 
 ```bash
-php console serve
+composer install          # cria automaticamente o executável `console` a partir de console.dist
+npm ci
+cp .env.example .env      # ajustar DB_* (e credenciais das integrações, se aplicável)
+
+php console db:create
+php console migrate -n
+php console db:seed -s RolesAndPermissionsSeeder -n
+php console db:seed -s PortoSeeder -n
+php console db:seed -s UserSeeder -n
+
+php console serve         # PHP built-in em http://127.0.0.1:8000 + vite build --watch
 ```
 
-**(Isso liga tanto o seu emulador de PHP no endereço `http://127.0.0.1:8000` quanto, caso encontre um `package.json`, inicia automaticamente a stream do ambiente NPM).**
+Por omissão, `UserSeeder` cria o utilizador de desenvolvimento `admin@secil.co.ao` / `admin123`. Para outro host/porta: `php console serve --host=0.0.0.0 --port=8080`.
 
-Você pode especificar uma porta ou host diferente, caso seu ambiente de desenvolvimento exija:
+> `composer.lock` **não está versionado**; as dependências são resolvidas a cada instalação/update. O CI usa `composer update` e basa o cache de Composer em `composer.json`.
 
-```bash
-php console serve --host=0.0.0.0 --port=8080
+## Variáveis de ambiente
+
+Todas as chaves `env()` estão documentadas em [`.env.example`](.env.example) (42 variáveis). Resumo:
+
+| Grupo | Variáveis principais | Notas |
+|---|---|---|
+| Aplicação | `APP_NAME`, `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_TIMEZONE=Africa/Luanda`, `APP_LOCALE=pt_AO`, `APP_FALLBACK_LOCALE`, `CACHE_DRIVER` | `session_start()` é feito antes do bootstrap em `public/index.php` |
+| Base de dados | `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE=secil`, `DB_USERNAME`, `DB_PASSWORD` | Phinx lê `$_ENV` directamente em `phinx.php` |
+| INAMAR (Fase 6) | `INAMAR_ASSINATURA_SECRET`, `INAMAR_API_URL`, `INAMAR_API_TOKEN`, `INAMAR_TIMEOUT`, `INAMAR_INTERVALO_ENVIO_MINUTOS`, `INAMAR_LIMITE_RESPOSTA_MINUTOS` | Sem `INAMAR_API_URL`, o envio opera em simulação |
+| Notificações (Fase 8.1) | `NOTIFICATION_MODO_SIMULACAO=true`, `NOTIFICATION_CANAL_PADRAO=whatsapp`, `ZAPI_*`, `SMS_*`, `MAIL_*`, `NOTIFICATION_MAX_TENTATIVAS=3`, `NOTIFICATION_BACKOFF_SEGUNDOS=30` | **Modo simulação por omissão**: nada é enviado externamente; tudo fica em `notification_logs` |
+| Portal Vendas (Fase 8.2) | `PORTAL_VENDAS_HMAC_SECRET`, `PORTAL_VENDAS_BEARER_TOKEN`, `PORTAL_VENDAS_TIMEOUT` | Segredo de dev partilhado com o portal para HMAC-SHA256 |
+
+## Funcionalidades e rotas principais
+
+| Área | Rotas / Comandos |
+|---|---|
+| Página inicial e autenticação | `/`, `/login`, `/logout`, `/dashboard` |
+| Admin — cadastros | `/admin/passageiros`, `/admin/reservas`, `/admin/passagens`, `/admin/bagagens`, `/admin/navios`, `/admin/viagens`, `/admin/tripulacao/*` |
+| Terminal de check-in | `/terminal`, `/terminal/checkin/{qrCode?}`, APIs em `/terminal/*` |
+| Manifesto e INAMAR | `/admin/viagens/{id}/manifesto` (HTML, JSON, PDF), `/admin/auditoria`, `/admin/relatorios`, `/admin/alertas`; `php console inamar:processar` |
+| Dashboard e relatórios gerenciais | `/admin/dashboard`, `/admin/dashboard/data`, `/admin/relatorios-gerenciais` (export CSV/PDF) |
+| Notificações | `/admin/notificacoes` (envio de teste e processamento), `php console notifications:processar` |
+| Webhook Portal Vendas | `POST /webhook/portal-vendas`, painel `/admin/webhooks` |
+| Segurança | CSRF em formulários, RBAC *fail-closed* (`spatie/laravel-permission`), headers CSP/HSTS, `audit_logs` via observers, rate limiting |
+
+## Webhook do Portal de Vendas
+
+`POST /webhook/portal-vendas` — fora de CSRF e sem sessão, com `security` e `throttle:60,60`.
+
+**Autenticação** (uma das duas):
+- `X-Portal-Signature: sha256=<hash_hmac_sha256(corpo_bruto, PORTAL_VENDAS_HMAC_SECRET)>` (preferido)
+- `Authorization: Bearer <PORTAL_VENDAS_BEARER_TOKEN>` (alternativo, quando o header de assinatura não está presente)
+
+**Payload** (exemplo):
+
+```json
+{
+  "evento_id": "evt-001",
+  "codigo_reserva": "F8WEB001",
+  "partida_id": "12",
+  "valor_total_kz": 12500.0,
+  "forma_pagamento": "multicaixa",
+  "classe": "economica",
+  "passageiro": {
+    "nome_completo": "Maria Silva",
+    "tipo_documento": "bi",
+    "numero_documento": "123456789AB123",
+    "telefone": "+244923000001",
+    "email": "maria@exemplo.ao"
+  }
+}
 ```
 
-## 🏗 Arquitetura & Comandos Disponíveis
+`partida_id` refere-se ao `id` de uma **viagem** (`viagens`). O processamento cria/reutiliza o passageiro e o documento, cria e confirma a reserva, emite a passagem e o QR code, dispara notificações de confirmação (WhatsApp/Email) e regista tudo em `webhook_logs`.
 
-Este ecossistema vem com várias ferramentas incluídas baseadas no utilitário de terminal `php console` (substituto prático para o 'php artisan').
+**Idempotência**: um `codigo_reserva` já existente não duplica a reserva — devolve os dados existentes com `200` e log `duplicado`.
 
-Na raiz do seu projeto recém-criado, você pode verificar todos os comandos disponíveis utilizando:
+| HTTP | Significado |
+|---|---|
+| `201` | Reserva/passagem criadas (`success`, `reserva_id`, `passagem_id`, `qr_code`, `log_id`) |
+| `200` | Duplicado (idempotência) |
+| `400` | JSON inválido |
+| `422` | Credenciais ou dados inválidos (`message`, `log_id`) |
+| `500` | Erro interno (detalhe em `webhook_logs.erro`) |
 
-```bash
-php console list
+Exemplo de chamada (PowerShell):
+
+```powershell
+$corpo = '{"evento_id":"evt-001","codigo_reserva":"F8WEB001","partida_id":"12","valor_total_kz":12500,"forma_pagamento":"multicaixa","classe":"economica","passageiro":{"nome_completo":"Maria Silva","tipo_documento":"bi","numero_documento":"123456789AB123","telefone":"+244923000001"}}'
+$sig = "sha256=" + ((HMACSHA256([Text.Encoding]::UTF8.GetBytes($corpo), [Text.Encoding]::UTF8.GetBytes("secil-portal-dev-secret-2026")) | ForEach-Object { $_.ToString("x2") }) -join "")
+curl -i -X POST http://localhost:8000/webhook/portal-vendas -H "Content-Type: application/json" -H "X-Portal-Signature: $sig" -d $corpo
 ```
 
-Os utilitários principais incluídos são:
+## Comandos CLI
 
-* **`make:*`** - Modelos para criar Controllers, Services, Middleware, Repositories, Models de Banco, etc.
-* **`db:*`** e **`migrate:*`** - Ferramentas para Criação, Migrações e Seeds do Banco de Dados.
+`php console list` lista todos os comandos. Principais:
 
-## 🗂 Estrutura de Rotas e Banco de Dados
+| Comando | Função |
+|---|---|
+| `php console serve` | Servidor PHP + watch Vite |
+| `php console migrate` / `migrate:status` / `rollback` | Migrações Phinx (`version_order: creation`, prefixo `YYYYMMDDHHMMSS`) |
+| `php console db:create` / `db:drop` / `db:export` / `db:seed` | Base de dados e seeders |
+| `php console make:controller\|model\|service\|middleware\|repository\|view\|migration\|seed <Nome>` | Geradores de código |
+| `php console inamar:processar` | Gera/envia relatórios de bordo pendentes e processa alertas INAMAR |
+| `php console notifications:processar` | Envio e retry de notificações pendentes |
+| `php console tinker` | REPL para explorar a aplicação e a BD |
 
-* Suas **Variáveis de Ambiente** ficam no `.env` (basta renomear o `.env.example` caso não exista ainda).
-* Suas **Rotas** vivem limpas e simplificadas dentro de `routes/web.php`.
+## Estrutura do projecto
 
-## 🔐 Segurança & Qualidade (CI/CD)
+```text
+app/
+  Console/Commands/       # Comandos próprios (inamar:processar, notifications:processar)
+  Core/                   # Session, Security (CSRF), View\BladeFactory
+  Domain/                 # Entities, Repositories, Services, ValueObjects, Jobs, Drivers, Support
+  Helpers/helpers.php     # env(), view(), now(), session(), flash(), old(), redirect(), url(), route(), asset(), auth_*()
+  Http/                   # Controllers (Admin/Auth/Terminal/Webhook), Middleware, RedirectResponse
+  Infrastructure/Persistence/Eloquent/
+bootstrap/app.php         # Container manual, bindings, service providers e rotas
+config/                   # app, database, view, cache, authorization, inamar, notifications, portal_vendas, security, ...
+database/migrations/      # Phinx
+database/seeds/           # RolesAndPermissions, Porto, Navio, Passageiro, User
+public/index.php          # Entry point HTTP (session_start() antes do bootstrap)
+resources/                # views/*.blade.php, css/app.css, js/app.js
+routes/web.php            # Todas as rotas
+storage/framework/views/  # Cache compilado do BladeOne (*.bladec)
+tests/                    # Unit + Feature (Pest)
+```
 
-Pipeline completo no GitHub Actions (`.github/workflows/ci.yml`) com **5 jobs paralelos** + gate obrigatório:
+## Testes e qualidade (CI/CD)
 
-| Job | Comando | Descrição |
-|-----|---------|-----------|
-| `lint` | `composer validate --strict && pint --test` | PSR-12 + Laravel Pint |
-| `test` | `pest --ci` | Testes unitários/feature (Pest + SQLite em memória) |
-| `analyse` | `phpstan analyse --level=5` | Análise estática (PHPStan nível 5) |
-| `build` | `npm ci && npm run build` | Build produção (Vite + Tailwind + Alpine) |
-| `audit` | `composer audit && npm audit` | Auditoria de vulnerabilidades (0 advisories PHP) |
+Pipeline em [`.github/workflows/ci.yml`](.github/workflows/ci.yml): 5 jobs paralelos + gate obrigatório `ci-success`.
 
-**Gate `ci-success`** — required status check no branch protection. Todas as vulnerabilidades conhecidas resolvidas (`composer audit: 0 advisories`).
+| Job | Comando |
+|---|---|
+| `lint` | `composer validate --strict && ./vendor/bin/pint --test` |
+| `test` | `./vendor/bin/pest --ci` (MySQL 8.4 + migrate/seed; ver `phpunit.xml`) |
+| `analyse` | `./vendor/bin/phpstan analyse --level=5` |
+| `build` | `npm ci && npm run build` |
+| `audit` | `composer audit --format=plain` + `npm audit --audit-level=high` |
 
-### Stack de Segurança Atual (v12.x)
-- **Illuminate 12.x** — symfony/http-foundation, http-kernel, mime, routing, psr-http-message-bridge patched
-- **Symfony Config 8.1+ / Filesystem 8.1+** — CVE-2026-123824 (XXE) + CVE-2026-135803 (path traversal) corrigidos
-- **vlucas/phpdotenv 5.8+** — patched
-- **laravel/pint 1.32+** — arbitrary file write fix
-- **cakephp/database 5.4.5** — SQLi via Expression objects corrigido (via phinx)
-- **masterminds/html5 2.13.0** — parser vulns corrigidas (via dompdf)
+Execução local: `php vendor/bin/pint --test`, `php vendor/bin/phpstan analyse --level=5`, `php vendor/bin/pest --compact` (actualmente **176 passed**). `composer audit` reporta 0 advisories PHP.
 
-## 📦 Ecossistema
+## Convenções e pontos de atenção
 
-> Pacotes externos em [`docs/packages.md`](docs/packages.md) — [`sala/console`](https://github.com/salasolucoes/console) + [`@salasolucoes/mcp`](https://github.com/salasolucoes/mcp).
+- **BladeOne ≠ Laravel Blade**: sem `@livewire`/`@volt`; `@foreach` com array inline falha no regex do compilador — extractar para `@php $arr = [...] @endphp`. Cache em `storage/framework/views/*.bladec` (limpar se obsoleto).
+- **Sem `response()` helper**: usar `new Symfony\Component\HttpFoundation\Response(view(...), $code)` ou `JsonResponse`.
+- **Sem `DB::table` facade**: usar `Model::query()` ou `$capsule->getDatabaseManager()`. `now()` retorna `CarbonImmutable`.
+- **«Partida» = `Viagem`** (`viagens`): não existe entidade `Partida`.
+- **Frontend**: `npm ci` após alterar `package.json`/`package-lock.json`. `vite.config.js` usa `outDir: public/assets` com `emptyOutDir: true` — **nunca** colocar logos/favicons em `public/assets` (usar `public/`; uploads em `storage/`). Tailwind 4 via `@tailwindcss/vite`, sem PostCSS.
+- **PHP strict**: `declare(strict_types=1);` em todos os ficheiros, PSR-12 via Laravel Pint (`preset: laravel`).
 
-## 🤝 Contribuindo
+## Estado do projecto e pendências
 
-Pull requests são sempre bem-vindos! Para grandes mudanças, por favor adicione uma "issue" primeiramente para discutir de que forma seria mais viável efetuar a sua ideia.
+Fases 0–7 e Fase 8.1/8.2 implementadas e testadas. Em aberto (ver [`tasks/todo.md`](tasks/todo.md)): Fase 8.3–8.6 (Multicaixa Express, AIS, API INAMAR com credenciais reais), Fase 9 (performance/acessibilidade/documentação) e evolução offline-first/PWA do terminal. As integrações externas funcionam em **modo simulação** até serem configuradas credenciais de sandbox/produção.
 
-## 📝 Licença
+## Licença
 
-**Proprietária**. (Desenvolvido por Abraão Xavier Sungo Sala - [Sala Soluções](https://salasolucoes.com)).
+**Proprietária** — desenvolvido por Abraão Xavier Sungo Sala · [Sala Soluções](https://salasolucoes.com).
