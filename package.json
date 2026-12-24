@@ -8,8 +8,7 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "@salasolucoes/mcp": "^1.0.0",
-    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.4"
   },
