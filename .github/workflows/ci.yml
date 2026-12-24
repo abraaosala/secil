@@ -38,11 +38,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ hashFiles('**/composer.lock') }}
+          key: composer-${{ hashFiles('**/composer.json') }}
           restore-keys: composer-
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: composer update --no-interaction --no-progress --prefer-dist
 
       - name: Validate composer.json
         run: composer validate --strict
@@ -95,11 +95,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ hashFiles('**/composer.lock') }}
+          key: composer-${{ hashFiles('**/composer.json') }}
           restore-keys: composer-
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: composer update --no-interaction --no-progress --prefer-dist
 
       - name: Prepare environment
         run: |
@@ -141,11 +141,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ hashFiles('**/composer.lock') }}
+          key: composer-${{ hashFiles('**/composer.json') }}
           restore-keys: composer-
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: composer update --no-interaction --no-progress --prefer-dist
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan analyse --memory-limit=1G --error-format=github
@@ -204,7 +204,7 @@ jobs:
           cache: "npm"
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: composer update --no-interaction --no-progress --prefer-dist
 
       - name: Install Node dependencies
         run: npm ci
