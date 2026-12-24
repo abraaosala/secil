@@ -3,6 +3,8 @@
 declare(strict_types=1);
 use Dotenv\Dotenv;
 
+require_once __DIR__.'/Support/Fase7Helpers.php';
+
 /*
 |--------------------------------------------------------------------------
 | Test Case

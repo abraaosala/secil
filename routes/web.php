@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\NavioController;
 use App\Http\Controllers\Admin\PassageiroController;
 use App\Http\Controllers\Admin\PassagemController;
 use App\Http\Controllers\Admin\RelatorioBordoController;
+use App\Http\Controllers\Admin\RelatorioGerencialController;
 use App\Http\Controllers\Admin\ReservaController;
 use App\Http\Controllers\Admin\TripulacaoMinimaController;
 use App\Http\Controllers\Admin\ViagemController;
@@ -27,10 +28,12 @@ Route::middleware(['security', 'csrf'])->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
     Route::post('/login', [AuthController::class, 'login'])->middleware(['guest', 'throttle:10,60']);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.shortcut')->middleware(['auth', 'authorize']);
 
     // Admin routes
     Route::prefix('admin')->name('admin.')->middleware(['auth', 'authorize'])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('home');
+        Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
         Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // Passageiros
@@ -116,6 +119,11 @@ Route::middleware(['security', 'csrf'])->group(function () {
         Route::get('relatorios', [RelatorioBordoController::class, 'index'])->name('relatorios.index');
         Route::post('relatorios/processar', [RelatorioBordoController::class, 'processar'])->name('relatorios.processar');
         Route::get('relatorios/{id}', [RelatorioBordoController::class, 'show'])->name('relatorios.show');
+
+        // Relatórios gerenciais (ocupação/receita/pontualidade/no-show)
+        Route::get('relatorios-gerenciais', [RelatorioGerencialController::class, 'index'])->name('relatorios.gerenciais');
+        Route::get('relatorios-gerenciais/export/csv', [RelatorioGerencialController::class, 'exportCsv'])->name('relatorios.gerenciais.csv');
+        Route::get('relatorios-gerenciais/export/pdf', [RelatorioGerencialController::class, 'exportPdf'])->name('relatorios.gerenciais.pdf');
         Route::post('relatorios/{id}/enviar', [RelatorioBordoController::class, 'enviar'])->name('relatorios.enviar');
         Route::post('relatorios/{id}/resposta', [RelatorioBordoController::class, 'resposta'])->name('relatorios.resposta');
 

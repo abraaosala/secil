@@ -11,6 +11,8 @@ return [
         // Dashboard
         'admin.home' => 'dashboard.ver',
         'admin.dashboard' => 'dashboard.ver',
+        'admin.dashboard.data' => 'dashboard.ver',
+        'dashboard.shortcut' => 'dashboard.ver',
 
         // Passageiros
         'admin.passageiros.index' => 'passageiros.ver',
@@ -98,6 +100,9 @@ return [
         'admin.relatorios.processar' => 'relatorio_bordo.processar',
         'admin.relatorios.enviar' => 'relatorio_bordo.enviar',
         'admin.relatorios.resposta' => 'relatorio_bordo.resposta',
+        'admin.relatorios.gerenciais' => 'relatorio_gerencial.ver',
+        'admin.relatorios.gerenciais.csv' => 'relatorio_gerencial.ver',
+        'admin.relatorios.gerenciais.pdf' => 'relatorio_gerencial.ver',
         'admin.alertas.index' => 'alertas.ver',
         'admin.alertas.resolver' => 'alertas.resolver',
 

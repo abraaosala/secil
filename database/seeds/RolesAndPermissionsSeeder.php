@@ -88,6 +88,7 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
             'relatorio_bordo.enviar',
             'relatorio_bordo.resposta',
             'relatorio_bordo.processar',
+            'relatorio_gerencial.ver',
             'alertas.ver',
             'alertas.resolver',
         ];
@@ -123,6 +124,7 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
                 'auditoria.ver',
                 'relatorio_bordo.ver', 'relatorio_bordo.gerar', 'relatorio_bordo.enviar',
                 'relatorio_bordo.resposta', 'relatorio_bordo.processar',
+                'relatorio_gerencial.ver',
                 'alertas.ver', 'alertas.resolver',
             ],
             'balcao_checkin' => [
@@ -165,6 +167,7 @@ final class RolesAndPermissionsSeeder extends AbstractSeed
                 'viagens.ver',
                 'auditoria.ver',
                 'relatorio_bordo.ver',
+                'relatorio_gerencial.ver',
             ],
         ];
 
